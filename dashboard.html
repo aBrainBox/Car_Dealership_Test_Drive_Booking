@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>Customer Dashboard | Porsche India 2026</title>
+  <meta name="description" content="Manage your test drive bookings, track enquiry allocations, inspect saved models, and customize your profile in the Porsche India Customer Portal.">
+
+  <!-- CDNs: Bootstrap 5, AOS, Lucide Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css"/>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="bg-primary">
+
+  <!-- Dynamic Header Mount -->
+  <div class="header-mount"></div>
+
+  <!-- DASHBOARD MAIN LAYOUT -->
+  <div class="dashboard-wrapper">
+    <!-- Premium Sidebar -->
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-user-card">
+        <img id="sidebarAvatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="Customer Avatar" class="sidebar-avatar">
+        <div>
+          <h6 class="font-display text-white mb-0" id="sidebarUserName">Arjun Singhania</h6>
+          <span class="small font-mono text-red d-block" id="sidebarUserTier">VIP Member #IN-911</span>
+          <span class="small text-muted" id="sidebarUserCity">Mumbai, India</span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <ul class="sidebar-nav-list">
+        <li class="sidebar-nav-item">
+          <a href="#overview" class="active" data-tab="overview">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Overview
+          </a>
+        </li>
+        <li class="sidebar-nav-item">
+          <a href="#testdrives" data-tab="testdrives">
+            <i data-lucide="steering-wheel" class="w-4 h-4"></i> My Test Drives
+            <span class="badge bg-danger ms-auto font-mono small" id="sidebarDrivesBadge">2</span>
+          </a>
+        </li>
+        <li class="sidebar-nav-item">
+          <a href="#saved" data-tab="saved">
+            <i data-lucide="heart" class="w-4 h-4"></i> Saved Models
+            <span class="badge bg-secondary ms-auto font-mono small" id="sidebarSavedBadge">3</span>
+          </a>
+        </li>
+        <li class="sidebar-nav-item">
+          <a href="#enquiries" data-tab="enquiries">
+            <i data-lucide="file-text" class="w-4 h-4"></i> My Enquiries
+            <span class="badge bg-secondary ms-auto font-mono small" id="sidebarEnqBadge">2</span>
+          </a>
+        </li>
+        <li class="sidebar-nav-item">
+          <a href="#profile" data-tab="profile">
+            <i data-lucide="user-cog" class="w-4 h-4"></i> Profile & Security
+          </a>
+        </li>
+        <li class="sidebar-nav-item">
+          <a href="#notifications" data-tab="notifications">
+            <i data-lucide="bell" class="w-4 h-4"></i> Notifications
+            <span class="badge bg-danger ms-auto font-mono small">3</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Logout CTA -->
+      <div class="mt-auto pt-4 border-top border-light">
+        <button class="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center gap-2 font-mono small py-2" id="dashboardLogoutBtn">
+          <i data-lucide="log-out" class="w-4 h-4"></i> Logout Session
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="dashboard-main">
+      
+      <!-- TAB 1: OVERVIEW -->
+      <div class="tab-pane-content" id="tab-overview">
+        <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
+          <div>
+            <div class="section-label mb-1">VIP PORTAL CONCIERGE</div>
+            <h2 class="font-display display-6 mb-1">Welcome back, <span id="welcomeUserName">Arjun</span>.</h2>
+            <p class="text-secondary small font-mono mb-0">Member Since 2023 | Assigned Atelier: Mumbai Flagship (BKC)</p>
+          </div>
+          <a href="test-drive.html" class="btn-porsche btn-porsche-primary btn-sm-porsche mt-3 mt-md-0">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i> Book New Test Drive
+          </a>
+        </div>
+
+        <!-- VIP Circuit Experience Video Banner -->
+        <div class="porsche-card p-4 mb-4 border-highlight position-relative overflow-hidden" style="min-height: 180px;">
+          <video autoplay muted loop playsinline class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover opacity-25" style="z-index: 1; pointer-events: none;">
+            <source src="vido/7154209-hd_1920_1080_25fps.mp4" type="video/mp4">
+          </video>
+          <div class="position-relative z-2">
+            <span class="badge bg-danger font-mono text-uppercase mb-2">Exclusive VIP Track Telemetry</span>
+            <h4 class="font-display text-white mb-1">Porsche Track Day 2026 – Buddh International Circuit</h4>
+            <p class="text-secondary small mb-3">Live telemetry streaming, tire degradation heatmaps, and instructor guidance enabled for your profile.</p>
+            <a href="test-drive.html" class="btn-porsche btn-porsche-primary btn-sm-porsche">Register for Circuit Session</a>
+          </div>
+        </div>
+
+        <!-- Metric Cards -->
+        <div class="row g-3 mb-5">
+          <div class="col-lg-3 col-6">
+            <div class="stat-metric-card">
+              <div>
+                <span class="small font-mono text-muted text-uppercase d-block mb-1">Upcoming Drives</span>
+                <span class="stat-metric-val text-red" id="metricUpcomingDrives">2</span>
+              </div>
+              <i data-lucide="steering-wheel" class="w-8 h-8 text-muted opacity-50"></i>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="stat-metric-card">
+              <div>
+                <span class="small font-mono text-muted text-uppercase d-block mb-1">Saved Vehicles</span>
+                <span class="stat-metric-val text-white" id="metricSavedVehicles">3</span>
+              </div>
+              <i data-lucide="heart" class="w-8 h-8 text-muted opacity-50"></i>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="stat-metric-card">
+              <div>
+                <span class="small font-mono text-muted text-uppercase d-block mb-1">Total Enquiries</span>
+                <span class="stat-metric-val text-white" id="metricEnquiries">2</span>
+              </div>
+              <i data-lucide="file-check" class="w-8 h-8 text-muted opacity-50"></i>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="stat-metric-card">
+              <div>
+                <span class="small font-mono text-muted text-uppercase d-block mb-1">VIP Track Points</span>
+                <span class="stat-metric-val text-white">4,850</span>
+              </div>
+              <i data-lucide="award" class="w-8 h-8 text-red opacity-50"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Next Drive Highlight Card -->
+        <div class="porsche-card p-4 mb-5 border-highlight">
+          <div class="d-flex flex-wrap align-items-center justify-content-between mb-3">
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge bg-danger font-mono text-uppercase">Next Immediate Session</span>
+              <span class="font-mono small text-muted" id="nextDriveRef">Ref: TD-2026-9118</span>
+            </div>
+            <span class="badge bg-success font-mono">Confirmed</span>
+          </div>
+          <div class="row align-items-center g-4">
+            <div class="col-md-3">
+              <img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=600&q=80" alt="Porsche 911 GT3 RS" class="rounded w-100" style="height: 120px; object-fit: cover;">
+            </div>
+            <div class="col-md-6">
+              <h4 class="font-display text-white mb-1">Porsche 911 GT3 RS</h4>
+              <p class="text-secondary small mb-2"><i data-lucide="map-pin" class="w-3 h-3 text-red me-1"></i> Porsche Centre Mumbai Flagship (BKC)</p>
+              <div class="font-mono text-white small">
+                <i data-lucide="calendar" class="w-3 h-3 text-red me-1"></i> 28 Nov 2026 &nbsp;|&nbsp; <i data-lucide="clock" class="w-3 h-3 text-red me-1"></i> 11:30 AM
+              </div>
+            </div>
+            <div class="col-md-3 text-md-end">
+              <button class="btn-porsche btn-porsche-primary btn-sm-porsche w-100 mb-2 switch-to-drives-tab">Manage Booking</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Enquiries Mini List -->
+        <div class="mb-4">
+          <h5 class="font-display text-white mb-3">Recent Atelier Interactions</h5>
+          <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0 font-mono small">
+              <thead>
+                <tr>
+                  <th>Ref ID</th>
+                  <th>Inquiry Type</th>
+                  <th>Atelier</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="overviewEnquiriesTable">
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: MY TEST DRIVES -->
+      <div class="tab-pane-content d-none" id="tab-testdrives">
+        <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
+          <div>
+            <div class="section-label mb-1">TEST DRIVE BOOKINGS</div>
+            <h2 class="font-display display-6 mb-1">Scheduled Demonstration Drives</h2>
+            <p class="text-secondary small">Review, reschedule, or cancel your upcoming demonstration appointments.</p>
+          </div>
+          <a href="test-drive.html" class="btn-porsche btn-porsche-primary btn-sm-porsche">
+            <i data-lucide="plus" class="w-4 h-4"></i> Book New Drive
+          </a>
+        </div>
+
+        <div class="row g-4" id="drivesListContainer">
+          <div class="col-lg-6">
+            <div class="porsche-card p-4 h-100">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                  <span class="small font-mono text-red fw-bold">TD-2026-9118</span>
+                  <h4 class="font-display text-white mb-0 mt-1">Porsche 911 GT3 RS</h4>
+                </div>
+                <span class="badge bg-success font-mono">Confirmed</span>
+              </div>
+              <div class="card-media-box rounded mb-3" style="height: 160px;">
+                <img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=600&q=80" alt="Porsche 911 GT3 RS">
+              </div>
+              <div class="p-3 bg-surface border border-light rounded mb-3 font-mono small">
+                <div class="d-flex justify-content-between mb-2"><span class="text-muted">Atelier:</span><strong class="text-white">Porsche Centre Mumbai Flagship</strong></div>
+                <div class="d-flex justify-content-between mb-2"><span class="text-muted">Date:</span><strong class="text-white">2026-11-28</strong></div>
+                <div class="d-flex justify-content-between"><span class="text-muted">Time Slot:</span><strong class="text-red">11:30 AM</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="porsche-card p-4 h-100">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                  <span class="small font-mono text-red fw-bold">TD-2026-4421</span>
+                  <h4 class="font-display text-white mb-0 mt-1">Porsche Taycan Turbo S</h4>
+                </div>
+                <span class="badge bg-info text-dark font-mono">Under Review</span>
+              </div>
+              <div class="card-media-box rounded mb-3" style="height: 160px;">
+                <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=600&q=80" alt="Porsche Taycan Turbo S">
+              </div>
+              <div class="p-3 bg-surface border border-light rounded mb-3 font-mono small">
+                <div class="d-flex justify-content-between mb-2"><span class="text-muted">Atelier:</span><strong class="text-white">Porsche Centre Delhi Atelier</strong></div>
+                <div class="d-flex justify-content-between mb-2"><span class="text-muted">Date:</span><strong class="text-white">2026-12-05</strong></div>
+                <div class="d-flex justify-content-between"><span class="text-muted">Time Slot:</span><strong class="text-red">03:00 PM</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: SAVED MODELS -->
+      <div class="tab-pane-content d-none" id="tab-saved">
+        <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
+          <div>
+            <div class="section-label mb-1">MY GARAGE WISHLIST</div>
+            <h2 class="font-display display-6 mb-1">Saved Vehicle Models</h2>
+            <p class="text-secondary small">Your curated portfolio of desired Porsche configurations.</p>
+          </div>
+          <button class="btn-porsche btn-porsche-primary btn-sm-porsche" id="compareSavedModelsBtn">
+            <i data-lucide="columns-3" class="w-4 h-4"></i> Compare All Saved Models
+          </button>
+        </div>
+
+        <div class="row g-4" id="savedModelsContainer">
+          <div class="col-lg-4 col-md-6">
+            <div class="porsche-card h-100">
+              <div class="card-media-box">
+                <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=600&q=80" alt="Cayenne Turbo GT">
+                <span class="card-floating-badge">SUVs</span>
+              </div>
+              <div class="card-body-content">
+                <h4 class="card-model-name">Cayenne Turbo GT</h4>
+                <div class="card-price-demo">₹ 2.70 Cr*</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="porsche-card h-100">
+              <div class="card-media-box">
+                <img src="https://images.unsplash.com/photo-1555353540-64580b51c258?auto=format&fit=crop&w=600&q=80" alt="Panamera Turbo E-Hybrid">
+                <span class="card-floating-badge">Sedans</span>
+              </div>
+              <div class="card-body-content">
+                <h4 class="card-model-name">Panamera Turbo E-Hybrid</h4>
+                <div class="card-price-demo">₹ 2.38 Cr*</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="porsche-card h-100">
+              <div class="card-media-box">
+                <img src="https://images.unsplash.com/photo-1621112904887-419379ce6824?auto=format&fit=crop&w=600&q=80" alt="718 Cayman GT4 RS">
+                <span class="card-floating-badge">Sports Cars</span>
+              </div>
+              <div class="card-body-content">
+                <h4 class="card-model-name">718 Cayman GT4 RS</h4>
+                <div class="card-price-demo">₹ 2.54 Cr*</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="porsche-card h-100">
+              <div class="card-media-box">
+                <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=600&q=80" alt="Macan Turbo EV">
+                <span class="card-floating-badge">Electric Vehicles</span>
+              </div>
+              <div class="card-body-content">
+                <h4 class="card-model-name">Macan Turbo EV</h4>
+                <div class="card-price-demo">₹ 1.65 Cr*</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="porsche-card h-100">
+              <div class="card-media-box">
+                <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=600&q=80" alt="911 Dakar">
+                <span class="card-floating-badge">Sports Cars</span>
+              </div>
+              <div class="card-body-content">
+                <h4 class="card-model-name">911 Dakar</h4>
+                <div class="card-price-demo">₹ 3.70 Cr*</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="porsche-card h-100">
+              <div class="card-media-box">
+                <img src="https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=600&q=80" alt="Porsche Atelier Service">
+                <span class="card-floating-badge">Service Garage</span>
+              </div>
+              <div class="card-body-content">
+                <h4 class="card-model-name">Active Maintenance Service</h4>
+                <div class="card-price-demo">Under Inspection</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: MY ENQUIRIES -->
+      <div class="tab-pane-content d-none" id="tab-enquiries">
+        <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
+          <div>
+            <div class="section-label mb-1">INQUIRY TRACKING</div>
+            <h2 class="font-display display-6 mb-1">Submitted Requests & Allocations</h2>
+            <p class="text-secondary small">Track status updates for bespoke Paint to Sample, Wallbox installations, and finance requests.</p>
+          </div>
+          <a href="contact.html" class="btn-porsche btn-porsche-outline btn-sm-porsche">
+            <i data-lucide="send" class="w-4 h-4"></i> Submit New Enquiry
+          </a>
+        </div>
+
+        <div class="table-responsive">
+          <table class="specs-table">
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>Request Type / Topic</th>
+                <th>Vehicle / Scope</th>
+                <th>Atelier</th>
+                <th>Logged Date</th>
+                <th>Assigned Advisor</th>
+                <th>Current Status</th>
+              </tr>
+            </thead>
+            <tbody id="enquiriesFullTable">
+              <!-- Injected via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 5: PROFILE & SECURITY -->
+      <div class="tab-pane-content d-none" id="tab-profile">
+        <div class="mb-4">
+          <div class="section-label mb-1">CLIENT PROFILE</div>
+          <h2 class="font-display display-6 mb-1">Account & Security Settings</h2>
+          <p class="text-secondary small">Manage personal concierge contact records and password authentication.</p>
+        </div>
+
+        <div class="row g-5">
+          <div class="col-lg-6">
+            <div class="p-4 bg-surface border border-light rounded-lg">
+              <h5 class="font-display text-white mb-3">Personal Concierge Information</h5>
+              <form id="profileUpdateForm">
+                <div class="form-group-porsche">
+                  <label class="form-label-porsche">Full Legal Name</label>
+                  <input type="text" class="form-control-porsche" id="profName" required>
+                </div>
+                <div class="form-group-porsche">
+                  <label class="form-label-porsche">Email Address</label>
+                  <input type="email" class="form-control-porsche" id="profEmail" required>
+                </div>
+                <div class="form-group-porsche">
+                  <label class="form-label-porsche">Mobile Phone</label>
+                  <input type="tel" class="form-control-porsche" id="profPhone" required>
+                </div>
+                <div class="form-group-porsche">
+                  <label class="form-label-porsche">Primary Metropolitan Residence</label>
+                  <input type="text" class="form-control-porsche" id="profCity" required value="Mumbai, India">
+                </div>
+                <button type="submit" class="btn-porsche btn-porsche-primary w-100 py-2">
+                  <i data-lucide="save" class="w-4 h-4"></i> Save Profile Changes
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="p-4 bg-surface border border-light rounded-lg">
+              <h5 class="font-display text-white mb-3">Password & Security</h5>
+              <form id="passwordUpdateForm">
+                <div class="form-group-porsche">
+                  <label class="form-label-porsche">Current Password</label>
+                  <input type="password" class="form-control-porsche" placeholder="••••••••" required>
+                </div>
+                <div class="form-group-porsche">
+                  <label class="form-label-porsche">New Password</label>
+                  <input type="password" class="form-control-porsche" placeholder="••••••••" required>
+                </div>
+                <div class="form-group-porsche">
+                  <label class="form-label-porsche">Confirm New Password</label>
+                  <input type="password" class="form-control-porsche" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-porsche btn-porsche-outline w-100 py-2">
+                  <i data-lucide="lock" class="w-4 h-4"></i> Update Password
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: NOTIFICATIONS -->
+      <div class="tab-pane-content d-none" id="tab-notifications">
+        <div class="mb-4">
+          <div class="section-label mb-1">VIP NOTIFICATIONS</div>
+          <h2 class="font-display display-6 mb-1">Updates & Exclusive Invitations</h2>
+          <p class="text-secondary small">Real-time status alerts regarding your bookings, enquiries, and private atelier events.</p>
+        </div>
+
+        <div class="d-flex flex-column gap-3">
+          <div class="p-4 bg-surface border border-light rounded d-flex align-items-start gap-3">
+            <div class="p-2 rounded bg-secondary text-red flex-shrink-0">
+              <i data-lucide="steering-wheel" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <strong class="text-white font-display">Test Drive Confirmed: Porsche 911 GT3 RS</strong>
+                <span class="small font-mono text-muted">2 hours ago</span>
+              </div>
+              <p class="text-secondary small mb-0">Your reservation at Porsche Centre Mumbai Flagship (BKC) has been assigned to Master Instructor Siddharth Rao. Please arrive 15 minutes prior for telemetry briefing.</p>
+            </div>
+          </div>
+
+          <div class="p-4 bg-surface border border-light rounded d-flex align-items-start gap-3">
+            <div class="p-2 rounded bg-secondary text-red flex-shrink-0">
+              <i data-lucide="award" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <strong class="text-white font-display">VIP Track Day Invitation: Buddh International Circuit</strong>
+                <span class="small font-mono text-muted">Yesterday</span>
+              </div>
+              <p class="text-secondary small mb-0">Exclusive invitation for Porsche Club India members to experience the new 911 Carrera GTS T-Hybrid on the Grand Prix circuit. Allocation confirmed.</p>
+            </div>
+          </div>
+
+          <div class="p-4 bg-surface border border-light rounded d-flex align-items-start gap-3">
+            <div class="p-2 rounded bg-secondary text-red flex-shrink-0">
+              <i data-lucide="file-check" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <strong class="text-white font-display">Enquiry Status Update: Home Wallbox 22 kW Survey</strong>
+                <span class="small font-mono text-muted">3 days ago</span>
+              </div>
+              <p class="text-secondary small mb-0">Technical site assessment successfully completed for residential electrical infrastructure. Wallbox dispatch scheduled.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- RESCHEDULE MODAL -->
+  <div class="modal fade" id="rescheduleModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-surface border border-secondary text-white p-4">
+        <div class="modal-header border-bottom border-light pb-3">
+          <h5 class="modal-title font-display"><i data-lucide="calendar" class="w-4 h-4 text-red me-2"></i> Reschedule Test Drive</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="rescheduleForm">
+          <div class="modal-body py-4">
+            <input type="hidden" id="rescheduleBookingId">
+            <div class="form-group-porsche">
+              <label class="form-label-porsche">New Preferred Date *</label>
+              <input type="date" class="form-control-porsche" id="rescheduleDate" required>
+            </div>
+            <div class="form-group-porsche">
+              <label class="form-label-porsche">New Preferred Slot *</label>
+              <select class="form-control-porsche" id="rescheduleSlot" required>
+                <option value="10:00 AM">10:00 AM</option>
+                <option value="11:30 AM">11:30 AM</option>
+                <option value="02:00 PM">02:00 PM</option>
+                <option value="03:30 PM">03:30 PM</option>
+                <option value="05:00 PM">05:00 PM</option>
+                <option value="06:30 PM">06:30 PM</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer border-top border-light">
+            <button type="button" class="btn-porsche btn-porsche-outline btn-sm-porsche" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn-porsche btn-porsche-primary btn-sm-porsche">Confirm New Slot</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- CDNs: Bootstrap 5 JS, AOS JS, Lucide Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Porsche Logic -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Load Current User Data
+      const user = PorscheState.getUser();
+      if (user) {
+        document.getElementById("sidebarUserName").textContent = user.name;
+        document.getElementById("welcomeUserName").textContent = user.name.split(" ")[0];
+        document.getElementById("sidebarUserTier").textContent = user.membershipTier;
+        document.getElementById("sidebarUserCity").textContent = user.city;
+        document.getElementById("profName").value = user.name;
+        document.getElementById("profEmail").value = user.email;
+        document.getElementById("profPhone").value = user.phone;
+        document.getElementById("profCity").value = user.city;
+      }
+
+      // Sidebar Tab Navigation
+      const navLinks = document.querySelectorAll(".sidebar-nav-item a");
+      const tabPanes = document.querySelectorAll(".tab-pane-content");
+
+      function switchTab(tabId) {
+        navLinks.forEach(link => {
+          if (link.dataset.tab === tabId) {
+            link.classList.add("active");
+          } else {
+            link.classList.remove("active");
+          }
+        });
+        tabPanes.forEach(pane => {
+          if (pane.id === `tab-${tabId}`) {
+            pane.classList.remove("d-none");
+          } else {
+            pane.classList.add("d-none");
+          }
+        });
+        window.location.hash = tabId;
+      }
+
+      navLinks.forEach(link => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          switchTab(link.dataset.tab);
+        });
+      });
+
+      document.querySelectorAll(".switch-to-drives-tab").forEach(btn => {
+        btn.addEventListener("click", () => switchTab("testdrives"));
+      });
+
+      // Handle direct hash navigation
+      if (window.location.hash) {
+        const hashTab = window.location.hash.replace("#", "");
+        if (document.getElementById(`tab-${hashTab}`)) {
+          switchTab(hashTab);
+        }
+      }
+
+      // Render Test Drives
+      function renderDrives() {
+        const bookings = PorscheState.getBookings();
+        const container = document.getElementById("drivesListContainer");
+        const activeBookings = bookings.filter(b => b.status !== "Cancelled");
+        document.getElementById("sidebarDrivesBadge").textContent = activeBookings.length;
+        document.getElementById("metricUpcomingDrives").textContent = activeBookings.length;
+
+        if (!container) return;
+
+        if (bookings.length === 0) {
+          container.innerHTML = `
+            <div class="col-12 text-center py-5">
+              <i data-lucide="calendar-x" class="w-12 h-12 text-muted mb-3 mx-auto"></i>
+              <h5 class="text-white font-display">No Scheduled Test Drives</h5>
+              <p class="text-muted small">You have no active demonstration sessions.</p>
+              <a href="test-drive.html" class="btn-porsche btn-porsche-primary">Schedule a Drive</a>
+            </div>
+          `;
+          lucide.createIcons();
+          return;
+        }
+
+        container.innerHTML = bookings.map(b => {
+          const v = PORSCHE_DATA.vehicles.find(item => item.id === b.vehicleId) || PORSCHE_DATA.vehicles[0];
+          const isCancelled = b.status === "Cancelled";
+          const statusBadge = isCancelled 
+            ? '<span class="badge bg-secondary font-mono">Cancelled</span>' 
+            : '<span class="badge bg-success font-mono">Confirmed</span>';
+
+          return `
+            <div class="col-lg-6">
+              <div class="porsche-card p-4 h-100 ${isCancelled ? 'opacity-75' : ''}">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                  <div>
+                    <span class="small font-mono text-red fw-bold">${b.id}</span>
+                    <h4 class="font-display text-white mb-0 mt-1">${b.vehicleName}</h4>
+                  </div>
+                  ${statusBadge}
+                </div>
+
+                <div class="card-media-box rounded mb-3" style="height: 160px;">
+                  <img src="${v.heroImage}" alt="${b.vehicleName}">
+                </div>
+
+                <div class="p-3 bg-surface border border-light rounded mb-3 font-mono small">
+                  <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Atelier:</span>
+                    <strong class="text-white text-end">${b.showroom.split('(')[0]}</strong>
+                  </div>
+                  <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Date:</span>
+                    <strong class="text-white">${b.date}</strong>
+                  </div>
+                  <div class="d-flex justify-content-between">
+                    <span class="text-muted">Time Slot:</span>
+                    <strong class="text-red">${b.time}</strong>
+                  </div>
+                </div>
+
+                ${!isCancelled ? `
+                  <div class="d-flex gap-2 mt-auto">
+                    <button class="btn-porsche btn-porsche-outline btn-sm-porsche w-50 reschedule-btn" data-id="${b.id}" data-date="${b.date}" data-slot="${b.time}">
+                      Reschedule
+                    </button>
+                    <button class="btn-porsche btn-porsche-outline btn-sm-porsche w-50 text-danger cancel-booking-btn" data-id="${b.id}">
+                      Cancel
+                    </button>
+                  </div>
+                ` : `
+                  <div class="text-muted font-mono small text-center py-2 border border-secondary rounded">
+                    Session Cancelled (Demo)
+                  </div>
+                `}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        lucide.createIcons();
+
+        // Reschedule modal trigger
+        container.querySelectorAll(".reschedule-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            document.getElementById("rescheduleBookingId").value = btn.dataset.id;
+            const resDate = document.getElementById("rescheduleDate");
+            resDate.value = btn.dataset.date;
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            resDate.min = tomorrow.toISOString().split("T")[0];
+            document.getElementById("rescheduleSlot").value = btn.dataset.slot;
+
+            const modal = new bootstrap.Modal(document.getElementById("rescheduleModal"));
+            modal.show();
+          });
+        });
+
+        // Cancel booking action
+        container.querySelectorAll(".cancel-booking-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            if (confirm("Are you sure you wish to cancel this demonstration session?")) {
+              PorscheState.cancelBooking(btn.dataset.id);
+              showToast("Test drive appointment marked as cancelled.", "info");
+              renderDrives();
+            }
+          });
+        });
+      }
+
+      renderDrives();
+      window.addEventListener("porsche:bookings-updated", renderDrives);
+
+      // Handle Reschedule Submit
+      const rescheduleForm = document.getElementById("rescheduleForm");
+      if (rescheduleForm) {
+        rescheduleForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const bId = document.getElementById("rescheduleBookingId").value;
+          const newDate = document.getElementById("rescheduleDate").value;
+          const newSlot = document.getElementById("rescheduleSlot").value;
+
+          PorscheState.rescheduleBooking(bId, newDate, newSlot);
+          const modalEl = document.getElementById("rescheduleModal");
+          const bsModal = bootstrap.Modal.getInstance(modalEl);
+          if (bsModal) bsModal.hide();
+
+          showToast(`Test drive ${bId} rescheduled to ${newDate} at ${newSlot}!`, "success");
+          renderDrives();
+        });
+      }
+
+      // Render Saved Models
+      function renderSavedModels() {
+        const favIds = PorscheState.getFavourites();
+        const container = document.getElementById("savedModelsContainer");
+        document.getElementById("sidebarSavedBadge").textContent = favIds.length;
+        document.getElementById("metricSavedVehicles").textContent = favIds.length;
+
+        if (!container) return;
+
+        if (favIds.length === 0) {
+          container.innerHTML = `
+            <div class="col-12 text-center py-5">
+              <i data-lucide="heart-off" class="w-12 h-12 text-muted mb-3 mx-auto"></i>
+              <h5 class="text-white font-display">No Saved Models in Garage</h5>
+              <p class="text-muted small">Explore our lineup and click the heart icon to save vehicles here.</p>
+              <a href="models.html" class="btn-porsche btn-porsche-primary">Discover Vehicles</a>
+            </div>
+          `;
+          lucide.createIcons();
+          return;
+        }
+
+        const vehicles = favIds.map(id => PORSCHE_DATA.vehicles.find(v => v.id === id)).filter(Boolean);
+
+        container.innerHTML = vehicles.map(v => `
+          <div class="col-lg-4 col-md-6">
+            <div class="porsche-card h-100">
+              <div class="card-media-box">
+                <img src="${v.heroImage}" alt="${v.name}">
+                <span class="card-floating-badge">${v.category}</span>
+                <button class="card-fav-btn active" data-id="${v.id}" title="Remove from Favourites">
+                  <i data-lucide="heart" class="w-4 h-4 fill-current"></i>
+                </button>
+              </div>
+              <div class="card-body-content">
+                <h4 class="card-model-name">${v.name}</h4>
+                <div class="card-price-demo">${v.priceDemo}</div>
+                <div class="card-spec-grid">
+                  <div class="spec-cell"><span class="val">${v.acceleration.split(' ')[0]}</span><span class="lbl">0-100</span></div>
+                  <div class="spec-cell"><span class="val">${v.power.split(' ')[0]}</span><span class="lbl">Power</span></div>
+                  <div class="spec-cell"><span class="val">${v.topSpeed}</span><span class="lbl">Top Speed</span></div>
+                </div>
+                <div class="d-flex gap-2 mt-auto">
+                  <a href="model-details.html?id=${v.id}" class="btn-porsche btn-porsche-primary btn-sm-porsche w-50">Specs</a>
+                  <a href="test-drive.html?vehicle=${v.id}" class="btn-porsche btn-porsche-outline btn-sm-porsche w-50">Test Drive</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join("");
+
+        lucide.createIcons();
+      }
+
+      renderSavedModels();
+      window.addEventListener("porsche:favourites-updated", renderSavedModels);
+
+      // Compare Saved Models Trigger
+      const compBtn = document.getElementById("compareSavedModelsBtn");
+      if (compBtn) {
+        compBtn.addEventListener("click", () => {
+          const favs = PorscheState.getFavourites();
+          if (favs.length === 0) {
+            showToast("Save at least 1 model to compare", "info");
+            return;
+          }
+          // Set comparison list to first 3 favourites
+          localStorage.setItem("porsche_comparison", JSON.stringify(favs.slice(0, 3)));
+          window.dispatchEvent(new CustomEvent("porsche:comparison-updated", { detail: favs.slice(0, 3) }));
+          showComparisonModal();
+        });
+      }
+
+      // Render Enquiries
+      function renderEnquiries() {
+        const enquiries = PorscheState.getEnquiries();
+        const overviewTable = document.getElementById("overviewEnquiriesTable");
+        const fullTable = document.getElementById("enquiriesFullTable");
+        document.getElementById("sidebarEnqBadge").textContent = enquiries.length;
+        document.getElementById("metricEnquiries").textContent = enquiries.length;
+
+        if (overviewTable) {
+          overviewTable.innerHTML = enquiries.slice(0, 3).map(e => `
+            <tr>
+              <td class="text-red font-mono">${e.id}</td>
+              <td class="text-white">${e.type}</td>
+              <td class="text-secondary">${e.showroom.split('(')[0]}</td>
+              <td class="text-muted">${e.date}</td>
+              <td><span class="badge bg-secondary text-white font-mono">${e.status}</span></td>
+            </tr>
+          `).join("");
+        }
+
+        if (fullTable) {
+          fullTable.innerHTML = enquiries.map(e => `
+            <tr>
+              <td class="font-mono text-red fw-bold">${e.id}</td>
+              <td class="text-white fw-bold">${e.type}</td>
+              <td class="text-secondary">${e.vehicle || 'General Fleet'}</td>
+              <td class="text-secondary">${e.showroom}</td>
+              <td class="font-mono text-muted">${e.date}</td>
+              <td class="text-white small">${e.advisor || 'Concierge Assigned'}</td>
+              <td><span class="badge bg-danger font-mono">${e.status}</span></td>
+            </tr>
+          `).join("");
+        }
+      }
+
+      renderEnquiries();
+      window.addEventListener("porsche:enquiries-updated", renderEnquiries);
+
+      // Profile Update Form
+      const profForm = document.getElementById("profileUpdateForm");
+      if (profForm) {
+        profForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const updated = {
+            ...user,
+            name: document.getElementById("profName").value,
+            email: document.getElementById("profEmail").value,
+            phone: document.getElementById("profPhone").value,
+            city: document.getElementById("profCity").value
+          };
+          PorscheState.setUser(updated);
+          document.getElementById("sidebarUserName").textContent = updated.name;
+          document.getElementById("welcomeUserName").textContent = updated.name.split(" ")[0];
+          document.getElementById("sidebarUserCity").textContent = updated.city;
+          showToast("Profile settings updated successfully!", "success");
+        });
+      }
+
+      // Password Update Form Demo
+      const passForm = document.getElementById("passwordUpdateForm");
+      if (passForm) {
+        passForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          passForm.reset();
+          showToast("Security password changed successfully!", "success");
+        });
+      }
+
+      // Logout
+      const logoutBtn = document.getElementById("dashboardLogoutBtn");
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", () => {
+          if (confirm("Sign out of Porsche India Customer Portal?")) {
+            PorscheState.logout();
+          }
+        });
+      }
+
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

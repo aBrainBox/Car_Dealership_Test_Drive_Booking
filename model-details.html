@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>Porsche Model Specifications & Configuration | India 2026</title>
+  <meta name="description" content="Explore detailed specifications, performance telemetry, exterior and interior photography, color configurator, and finance calculations for Porsche models.">
+
+  <!-- CDNs: Bootstrap 5, AOS, Lucide Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css"/>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <!-- Dynamic Header Mount -->
+  <div class="header-mount"></div>
+
+  <!-- VEHICLE OVERVIEW BANNER / GALLERY HERO -->
+  <section class="py-5" style="margin-top: var(--header-height);">
+    <div class="container-fluid px-lg-5 px-3">
+      <!-- Breadcrumb & Model Switcher -->
+      <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-0 font-mono small">
+            <li class="breadcrumb-item"><a href="index.html" class="text-muted">Home</a></li>
+            <li class="breadcrumb-item"><a href="models.html" class="text-muted">Models</a></li>
+            <li class="breadcrumb-item active text-white" id="modelBreadcrumbName" aria-current="page">Model Details</li>
+          </ol>
+        </nav>
+
+        <!-- Quick Switcher to Other Models -->
+        <div class="d-flex align-items-center gap-2 mt-2 mt-md-0">
+          <span class="small font-mono text-muted text-uppercase">Switch Model:</span>
+          <select id="quickModelSelect" class="form-control-porsche py-1 px-3 font-mono small" style="width: auto;">
+            <!-- Populated via JS -->
+          </select>
+        </div>
+      </div>
+
+      <div class="row g-5">
+        <!-- Left: Cinematic Vehicle Gallery (8+ Unique Images & Video) -->
+        <div class="col-lg-7" data-aos="fade-right">
+          <!-- Main Large Display Image or Video -->
+          <div class="model-gallery-main position-relative">
+            <video id="mainGalleryVideo" autoplay muted loop playsinline class="w-100 h-100 object-fit-cover d-none">
+              <source src="vido/6118728-uhd_4096_2160_25fps.mp4" type="video/mp4">
+            </video>
+            <img id="mainGalleryImage" src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=1200&q=85" alt="Porsche Vehicle Highlight">
+            <span class="card-floating-badge" id="modelBadge">Flagship</span>
+            <button type="button" class="btn btn-sm btn-dark position-absolute bottom-0 end-0 m-3 font-mono border border-light d-flex align-items-center gap-2" id="toggleGalleryVideoBtn" style="z-index: 5;">
+              <i data-lucide="video" class="w-4 h-4 text-red"></i> <span id="galleryVideoBtnText">Dynamic Track Video</span>
+            </button>
+          </div>
+
+          <!-- Thumbnail Strip (8 Non-Repeating Images) -->
+          <div class="thumbnail-strip" id="thumbnailStrip">
+            <div class="thumb-item active" data-idx="0"><img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=300&q=80" alt="Angle 1"></div>
+            <div class="thumb-item" data-idx="1"><img src="https://images.unsplash.com/photo-1611859266238-4b98091d9d9b?auto=format&fit=crop&w=300&q=80" alt="Angle 2"></div>
+            <div class="thumb-item" data-idx="2"><img src="https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=300&q=80" alt="Angle 3"></div>
+            <div class="thumb-item" data-idx="3"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=300&q=80" alt="Angle 4"></div>
+            <div class="thumb-item" data-idx="4"><img src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=300&q=80" alt="Angle 5"></div>
+            <div class="thumb-item" data-idx="5"><img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=300&q=80" alt="Angle 6"></div>
+            <div class="thumb-item" data-idx="6"><img src="https://images.unsplash.com/photo-1530906358829-e84b2769270f?auto=format&fit=crop&w=300&q=80" alt="Angle 7"></div>
+            <div class="thumb-item" data-idx="7"><img src="https://images.unsplash.com/photo-1559416523-140ddc3d238c?auto=format&fit=crop&w=300&q=80" alt="Angle 8"></div>
+          </div>
+          <div class="d-flex align-items-center justify-content-between mt-2">
+            <span class="small text-muted font-mono"><i data-lucide="layers" class="w-4 h-4 text-red me-1"></i> 8 High-Resolution Exterior & Interior Angles</span>
+            <span class="small text-muted font-mono" id="imageIndexIndicator">Image 1 of 8</span>
+          </div>
+        </div>
+
+        <!-- Right: Model Header, Key Specs & Actions -->
+        <div class="col-lg-5" data-aos="fade-left">
+          <div class="section-label" id="modelCategoryLabel">SPORTS CARS</div>
+          <h1 class="display-title fs-1 mb-2" id="modelName">911 GT3 RS</h1>
+          <p class="fs-6 text-secondary mb-3" id="modelHeadline">Motorsport DNA. Pure Aerodynamic Mastery.</p>
+          
+          <div class="card-price-demo fs-3 mb-4" id="modelPrice">
+            ₹ 3.51 Cr* <span class="fs-6 text-muted fw-normal">(Demonstration Ex-Showroom)</span>
+          </div>
+
+          <!-- Color Configurator -->
+          <div class="p-3 bg-surface border border-light rounded mb-4">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span class="small font-mono text-uppercase text-muted">Exterior Paint Sample:</span>
+              <span class="small font-mono text-white fw-bold" id="selectedColorName">Arctic Grey</span>
+            </div>
+            <div class="color-picker-box my-1" id="colorSwatchesContainer">
+              <!-- Swatches injected via JS -->
+            </div>
+          </div>
+
+          <!-- Fast Spec Matrix -->
+          <div class="row g-2 mb-4 font-mono">
+            <div class="col-4">
+              <div class="p-3 bg-secondary border border-light rounded text-center">
+                <span class="fs-4 fw-bold text-red d-block" id="spec0100">3.2s</span>
+                <span class="small text-muted text-uppercase" style="font-size: 0.65rem;">0-100 km/h</span>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="p-3 bg-secondary border border-light rounded text-center">
+                <span class="fs-4 fw-bold text-white d-block" id="specPower">525 PS</span>
+                <span class="small text-muted text-uppercase" style="font-size: 0.65rem;">Peak Power</span>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="p-3 bg-secondary border border-light rounded text-center">
+                <span class="fs-4 fw-bold text-white d-block" id="specTopSpeed">296 km/h</span>
+                <span class="small text-muted text-uppercase" style="font-size: 0.65rem;">Top Speed</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTAs -->
+          <div class="d-flex gap-3 flex-wrap">
+            <a href="test-drive.html" id="bookDriveBtn" class="btn-porsche btn-porsche-primary flex-grow-1">
+              <i data-lucide="steering-wheel" class="w-4 h-4"></i> Book Test Drive
+            </a>
+            <button class="btn-porsche btn-porsche-outline" id="detailsFavBtn">
+              <i data-lucide="heart" class="w-4 h-4"></i> Save
+            </button>
+            <button class="btn-porsche btn-porsche-outline" id="detailsCompareBtn">
+              <i data-lucide="columns-3" class="w-4 h-4"></i> Compare
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEY SPECIFICATIONS & ENGINE PERFORMANCE -->
+  <section class="py-5 bg-secondary">
+    <div class="container-fluid px-lg-5 px-3 py-4">
+      <div class="row g-5">
+        <div class="col-lg-6" data-aos="fade-right">
+          <div class="section-label">POWERTRAIN & TELEMETRY</div>
+          <h2 class="font-display display-6 mb-4">ENGINE & PERFORMANCE</h2>
+          <p class="text-secondary mb-4" id="modelDescription">
+            Detailed vehicle narrative.
+          </p>
+
+          <table class="specs-table">
+            <tbody>
+              <tr>
+                <th>Powertrain</th>
+                <td id="specEngine">4.0L Boxer 6</td>
+              </tr>
+              <tr>
+                <th>Max Torque</th>
+                <td id="specTorque">465 Nm @ 6,300 rpm</td>
+              </tr>
+              <tr>
+                <th>Transmission</th>
+                <td id="specTrans">7-Speed PDK</td>
+              </tr>
+              <tr>
+                <th>Drivetrain</th>
+                <td id="specDrivetrain">Rear-Wheel Drive with DRS</td>
+              </tr>
+              <tr>
+                <th>Efficiency / Range</th>
+                <td id="specEfficiency">7.4 km/l (WLTP Combined)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="section-label">SAFETY & CHASSIS DYNAMICS</div>
+          <h2 class="font-display display-6 mb-4">CIRCUIT-BRED SAFETY</h2>
+          <div class="d-flex flex-column gap-3" id="safetyFeaturesList">
+            <!-- Injected via JS -->
+          </div>
+
+          <div class="mt-4">
+            <h5 class="font-display text-white mb-3">Infotainment & Cockpit Technology</h5>
+            <div class="d-flex flex-column gap-2" id="techFeaturesList">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE FINANCE CALCULATOR -->
+  <section class="py-5 position-relative">
+    <div class="container-fluid px-lg-5 px-3 py-4">
+      <div class="p-4 p-lg-5 bg-surface border border-light rounded-lg shadow-lg">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <div class="section-label">PORSCHE FINANCIAL SERVICES</div>
+            <h2 class="font-display display-6 mb-3">BESPOKE FINANCING ESTIMATOR</h2>
+            <p class="text-secondary mb-4">
+              Tailor your down payment and tenure to calculate demonstrative monthly commitments.
+            </p>
+
+            <div class="mb-4">
+              <div class="d-flex justify-content-between font-mono small mb-2">
+                <span>Down Payment (₹):</span>
+                <span class="text-red fw-bold" id="downPaymentDisplay">₹ 60,00,000</span>
+              </div>
+              <input type="range" class="form-range" id="downPaymentRange" min="2000000" max="15000000" step="500000" value="6000000">
+            </div>
+
+            <div class="mb-4">
+              <div class="d-flex justify-content-between font-mono small mb-2">
+                <span>Loan Tenure:</span>
+                <span class="text-white fw-bold" id="tenureDisplay">60 Months</span>
+              </div>
+              <input type="range" class="form-range" id="tenureRange" min="12" max="84" step="12" value="60">
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="p-4 bg-secondary border border-light rounded text-center">
+              <span class="font-mono text-muted text-uppercase small d-block mb-2">Estimated Monthly Commitment</span>
+              <div class="font-mono display-5 text-red fw-bold mb-3" id="calculatedEmi">₹ 3,42,500*</div>
+              <p class="text-muted small mb-4">
+                *Demonstration financing figure based on 7.25% demonstrative APR. Subject to approval from Porsche Financial Services India.
+              </p>
+              <a href="test-drive.html" class="btn-porsche btn-porsche-primary w-100">Apply for Allocation & Finance</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED VEHICLES -->
+  <section class="py-5 bg-secondary">
+    <div class="container-fluid px-lg-5 px-3 py-4">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <div class="section-label">ALTERNATIVE PERFORMANCE</div>
+          <h2 class="font-display display-6">RELATED MODELS</h2>
+        </div>
+        <a href="models.html" class="btn-porsche btn-porsche-outline btn-sm-porsche">View All Models</a>
+      </div>
+
+      <div class="row g-4" id="relatedVehiclesContainer">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Footer Mount -->
+  <div class="footer-mount"></div>
+
+  <!-- CDNs: Bootstrap 5 JS, AOS JS, Lucide Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Porsche Logic -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      let vehicleId = urlParams.get("id") || "911-gt3-rs";
+
+      let currentVehicle = PORSCHE_DATA.vehicles.find(v => v.id === vehicleId) || PORSCHE_DATA.vehicles[0];
+
+      // Populate quick switcher
+      const select = document.getElementById("quickModelSelect");
+      if (select) {
+        select.innerHTML = PORSCHE_DATA.vehicles.map(v => `
+          <option value="${v.id}" ${v.id === currentVehicle.id ? "selected" : ""}>${v.name}</option>
+        `).join("");
+        select.addEventListener("change", (e) => {
+          window.location.href = `model-details.html?id=${e.target.value}`;
+        });
+      }
+
+      function loadModelData(v) {
+        document.title = `${v.name} Specifications & Details | Porsche India 2026`;
+        document.getElementById("modelBreadcrumbName").textContent = v.name;
+        document.getElementById("modelName").textContent = v.name;
+        document.getElementById("modelBadge").textContent = v.badge;
+        document.getElementById("modelHeadline").textContent = v.headline;
+        document.getElementById("modelCategoryLabel").textContent = v.category;
+        document.getElementById("modelPrice").innerHTML = `${v.priceDemo} <span class="fs-6 text-muted fw-normal">(Demonstration Ex-Showroom)</span>`;
+
+        document.getElementById("spec0100").textContent = v.acceleration.split(' ')[0];
+        document.getElementById("specPower").textContent = v.power.split(' ')[0];
+        document.getElementById("specTopSpeed").textContent = v.topSpeed;
+
+        document.getElementById("specEngine").textContent = v.engine;
+        document.getElementById("specTorque").textContent = v.torque;
+        document.getElementById("specTrans").textContent = v.transmission;
+        document.getElementById("specDrivetrain").textContent = v.drivetrain;
+        document.getElementById("specEfficiency").textContent = v.efficiency;
+        document.getElementById("modelDescription").textContent = v.description;
+
+        document.getElementById("bookDriveBtn").href = `test-drive.html?vehicle=${v.id}`;
+
+        // Gallery & Thumbnails (8 Unique non-repeating images)
+        const mainImg = document.getElementById("mainGalleryImage");
+        mainImg.src = v.gallery[0];
+
+        const thumbStrip = document.getElementById("thumbnailStrip");
+        const indicator = document.getElementById("imageIndexIndicator");
+        thumbStrip.innerHTML = v.gallery.map((imgUrl, idx) => `
+          <div class="thumb-item ${idx === 0 ? 'active' : ''}" data-idx="${idx}">
+            <img src="${imgUrl}" alt="${v.name} Angle ${idx+1}">
+          </div>
+        `).join("");
+
+        thumbStrip.querySelectorAll(".thumb-item").forEach(item => {
+          item.addEventListener("click", () => {
+            thumbStrip.querySelectorAll(".thumb-item").forEach(t => t.classList.remove("active"));
+            item.classList.add("active");
+            const idx = parseInt(item.dataset.idx);
+            mainImg.src = v.gallery[idx];
+            indicator.textContent = `Image ${idx + 1} of ${v.gallery.length}`;
+          });
+        });
+
+        // Color Swatches
+        const swatchesContainer = document.getElementById("colorSwatchesContainer");
+        const colorNameEl = document.getElementById("selectedColorName");
+        colorNameEl.textContent = v.colors[0].name;
+
+        swatchesContainer.innerHTML = v.colors.map((c, idx) => `
+          <div class="color-swatch ${idx === 0 ? 'active' : ''}" 
+               style="background-color: ${c.hex};" 
+               title="${c.name}" 
+               data-img="${c.image}" 
+               data-name="${c.name}">
+          </div>
+        `).join("");
+
+        swatchesContainer.querySelectorAll(".color-swatch").forEach(swatch => {
+          swatch.addEventListener("click", () => {
+            swatchesContainer.querySelectorAll(".color-swatch").forEach(s => s.classList.remove("active"));
+            swatch.classList.add("active");
+            colorNameEl.textContent = swatch.dataset.name;
+            mainImg.src = swatch.dataset.img;
+            showToast(`Selected exterior paint: ${swatch.dataset.name}`, "info");
+          });
+        });
+
+        // Safety Features
+        const safetyList = document.getElementById("safetyFeaturesList");
+        safetyList.innerHTML = v.safetyFeatures.map(f => `
+          <div class="p-3 bg-surface border border-light rounded d-flex align-items-center gap-3">
+            <i data-lucide="shield-check" class="w-5 h-5 text-red flex-shrink-0"></i>
+            <span class="small text-white">${f}</span>
+          </div>
+        `).join("");
+
+        // Tech Features
+        const techList = document.getElementById("techFeaturesList");
+        techList.innerHTML = v.techFeatures.map(f => `
+          <div class="p-3 bg-surface border border-light rounded d-flex align-items-center gap-3">
+            <i data-lucide="cpu" class="w-5 h-5 text-red flex-shrink-0"></i>
+            <span class="small text-white">${f}</span>
+          </div>
+        `).join("");
+
+        // Related Vehicles
+        const related = PORSCHE_DATA.vehicles.filter(item => item.id !== v.id).slice(0, 3);
+        const relatedContainer = document.getElementById("relatedVehiclesContainer");
+        relatedContainer.innerHTML = related.map(rel => `
+          <div class="col-lg-4 col-md-6">
+            <div class="porsche-card h-100">
+              <div class="card-media-box">
+                <img src="${rel.heroImage}" alt="${rel.name}">
+                <span class="card-floating-badge">${rel.category}</span>
+              </div>
+              <div class="card-body-content">
+                <h4 class="card-model-name">${rel.name}</h4>
+                <div class="card-price-demo">${rel.priceDemo}</div>
+                <div class="d-flex gap-2 mt-auto">
+                  <a href="model-details.html?id=${rel.id}" class="btn-porsche btn-porsche-primary btn-sm-porsche w-50">View Specs</a>
+                  <a href="test-drive.html?vehicle=${rel.id}" class="btn-porsche btn-porsche-outline btn-sm-porsche w-50">Test Drive</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join("");
+
+        // Toggle between Video and Photo in Gallery
+        const vidBtn = document.getElementById("toggleGalleryVideoBtn");
+        const galleryVid = document.getElementById("mainGalleryVideo");
+        const galleryBtnText = document.getElementById("galleryVideoBtnText");
+
+        if (vidBtn && galleryVid) {
+          vidBtn.addEventListener("click", () => {
+            const isPlaying = !galleryVid.classList.contains("d-none");
+            if (isPlaying) {
+              galleryVid.pause();
+              galleryVid.classList.add("d-none");
+              mainImg.classList.remove("d-none");
+              galleryBtnText.textContent = "Dynamic Track Video";
+            } else {
+              mainImg.classList.add("d-none");
+              galleryVid.classList.remove("d-none");
+              galleryVid.play();
+              galleryBtnText.textContent = "Switch to Photos";
+            }
+          });
+        }
+
+        // Favourites & Comparison buttons
+        const favBtn = document.getElementById("detailsFavBtn");
+        favBtn.addEventListener("click", () => {
+          const isFav = PorscheState.toggleFavourite(v.id);
+          showToast(isFav ? "Saved to Favourites" : "Removed from Favourites", isFav ? "success" : "info");
+        });
+
+        const compBtn = document.getElementById("detailsCompareBtn");
+        compBtn.addEventListener("click", () => {
+          PorscheState.toggleComparison(v.id);
+          showToast("Added to comparison drawer", "info");
+        });
+
+        lucide.createIcons();
+      }
+
+      loadModelData(currentVehicle);
+
+      // Finance Estimator Sliders
+      const dpRange = document.getElementById("downPaymentRange");
+      const dpDisplay = document.getElementById("downPaymentDisplay");
+      const tenureRange = document.getElementById("tenureRange");
+      const tenureDisplay = document.getElementById("tenureDisplay");
+      const emiEl = document.getElementById("calculatedEmi");
+
+      function updateEMI() {
+        const dp = parseInt(dpRange.value);
+        const tenure = parseInt(tenureRange.value);
+        dpDisplay.textContent = `₹ ${dp.toLocaleString("en-IN")}`;
+        tenureDisplay.textContent = `${tenure} Months`;
+
+        const principal = Math.max(1000000, currentVehicle.priceNum - dp);
+        const annualRate = 0.0725;
+        const monthlyRate = annualRate / 12;
+        const emi = (principal * monthlyRate * Math.pow(1 + monthlyRate, tenure)) / (Math.pow(1 + monthlyRate, tenure) - 1);
+        emiEl.textContent = `₹ ${Math.round(emi).toLocaleString("en-IN")} / mo*`;
+      }
+
+      dpRange.addEventListener("input", updateEMI);
+      tenureRange.addEventListener("input", updateEMI);
+      updateEMI();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>Models & Vehicle Discovery | Porsche India 2026</title>
+  <meta name="description" content="Explore the full 2026 Porsche model range in India. Filter by category, fuel type, transmission and price. Compare models and book your test drive.">
+
+  <!-- CDNs: Bootstrap 5, AOS, Lucide Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css"/>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <!-- Dynamic Header Mount -->
+  <div class="header-mount"></div>
+
+  <!-- HERO SECTION -->
+  <section class="page-header-hero">
+    <div class="hero-bg-media">
+      <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1920&q=85">
+        <source src="vido/2165-155327596_medium.mp4" type="video/mp4">
+        <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1920&q=85" alt="Porsche Fleet Discovery">
+      </video>
+    </div>
+    <div class="hero-overlay-layer"></div>
+    <div class="container-fluid px-lg-5 px-3 hero-content-layer">
+      <div class="col-lg-8" data-aos="fade-up">
+        <div class="section-label">VEHICLE DISCOVERY</div>
+        <h1 class="display-title mb-3">ENGINEERED FOR <br><span class="text-red">EVERY DISCIPLINE.</span></h1>
+        <p class="fs-5 text-secondary" style="max-width: 600px;">
+          From track-honed flat-six masterpieces to ultra-rapid 800V electric hyper-saloons. Search, filter, compare, and reserve your demonstration drive.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTER & SEARCH CONTROL BAR -->
+  <section class="py-4 bg-secondary border-bottom border-light sticky-top" style="top: var(--header-height); z-index: 900;">
+    <div class="container-fluid px-lg-5 px-3">
+      <div class="row g-3 align-items-center">
+        <!-- Search input -->
+        <div class="col-lg-3 col-md-6">
+          <div class="position-relative">
+            <input type="text" id="modelSearchInput" class="form-control-porsche" placeholder="Search by model name (e.g. GT3, Taycan, Dakar)...">
+            <i data-lucide="search" class="w-4 h-4 text-muted position-absolute" style="top: 15px; right: 15px;"></i>
+          </div>
+        </div>
+
+        <!-- Fuel Type Filter -->
+        <div class="col-lg-2 col-md-6 col-6">
+          <select id="fuelFilter" class="form-control-porsche" aria-label="Filter by Fuel Type">
+            <option value="all">All Fuel Types</option>
+            <option value="Petrol">Petrol</option>
+            <option value="Electric">Electric</option>
+            <option value="Hybrid">E-Hybrid</option>
+          </select>
+        </div>
+
+        <!-- Transmission Filter -->
+        <div class="col-lg-2 col-md-6 col-6">
+          <select id="transFilter" class="form-control-porsche" aria-label="Filter by Transmission">
+            <option value="all">All Transmissions</option>
+            <option value="PDK">PDK Dual-Clutch</option>
+            <option value="Tiptronic">Tiptronic S</option>
+            <option value="Transmission">Electric Direct Drive</option>
+          </select>
+        </div>
+
+        <!-- Sort By -->
+        <div class="col-lg-3 col-md-6">
+          <select id="sortBy" class="form-control-porsche" aria-label="Sort Vehicles">
+            <option value="featured">Sort by: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="power">Highest Power (PS)</option>
+            <option value="acceleration">Fastest Acceleration (0-100)</option>
+          </select>
+        </div>
+
+        <!-- Reset Button -->
+        <div class="col-lg-2 col-md-12 text-end">
+          <button id="resetFiltersBtn" class="btn-porsche btn-porsche-outline w-100 py-2">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="filter-pill-container mt-3 mb-0" id="categoryPillContainer">
+        <button class="filter-pill-btn active" data-category="all">All Models</button>
+        <button class="filter-pill-btn" data-category="Sports Cars">Sports Cars</button>
+        <button class="filter-pill-btn" data-category="Electric Vehicles">Electric</button>
+        <button class="filter-pill-btn" data-category="SUVs">SUVs</button>
+        <button class="filter-pill-btn" data-category="Sedans">Sedans</button>
+        <button class="filter-pill-btn" data-category="Hatchbacks">Hatchbacks</button>
+        <button class="filter-pill-btn" data-category="Luxury Cars">Luxury & GT</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODELS GRID -->
+  <section class="py-5 position-relative">
+    <div class="container-fluid px-lg-5 px-3 py-4">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="font-mono text-muted small">
+          Showing <span id="vehicleCount" class="text-white fw-bold">9</span> Models | <span class="text-red">*Demonstration Prices</span>
+        </div>
+      </div>
+
+      <!-- Grid of Cards (Pre-rendered for Instant Loading & Scrapers) -->
+      <div class="row g-4" id="modelsCardsContainer">
+        <!-- Card 1 -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up">
+          <div class="porsche-card">
+            <div class="card-media-box">
+              <img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=800&q=80" alt="911 GT3 RS" loading="lazy">
+              <span class="card-floating-badge">Sports Cars</span>
+              <button class="card-fav-btn" data-id="911-gt3-rs" aria-label="Favourite"><i data-lucide="heart" class="w-4 h-4"></i></button>
+            </div>
+            <div class="card-body-content">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h3 class="card-model-name">911 GT3 RS</h3>
+                <span class="badge bg-secondary font-mono small text-secondary">Petrol</span>
+              </div>
+              <div class="card-price-demo">₹ 3.51 Cr* <span class="small text-muted fw-normal">(Demonstration)</span></div>
+              <div class="card-spec-grid">
+                <div class="spec-cell"><span class="val">3.2s</span><span class="lbl">0-100</span></div>
+                <div class="spec-cell"><span class="val">525 PS</span><span class="lbl">Power</span></div>
+                <div class="spec-cell"><span class="val">296 km/h</span><span class="lbl">Top Speed</span></div>
+              </div>
+              <div class="d-flex gap-2 mt-auto">
+                <a href="model-details.html?id=911-gt3-rs" class="btn-porsche btn-porsche-primary btn-sm-porsche w-50">View Details</a>
+                <a href="test-drive.html?vehicle=911-gt3-rs" class="btn-porsche btn-porsche-outline btn-sm-porsche w-50">Book Drive</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up">
+          <div class="porsche-card">
+            <div class="card-media-box">
+              <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=800&q=80" alt="Taycan Turbo S" loading="lazy">
+              <span class="card-floating-badge">Electric Vehicles</span>
+              <button class="card-fav-btn" data-id="taycan-turbo-s" aria-label="Favourite"><i data-lucide="heart" class="w-4 h-4"></i></button>
+            </div>
+            <div class="card-body-content">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h3 class="card-model-name">Taycan Turbo S</h3>
+                <span class="badge bg-secondary font-mono small text-secondary">Electric</span>
+              </div>
+              <div class="card-price-demo">₹ 2.52 Cr* <span class="small text-muted fw-normal">(Demonstration)</span></div>
+              <div class="card-spec-grid">
+                <div class="spec-cell"><span class="val">2.4s</span><span class="lbl">0-100</span></div>
+                <div class="spec-cell"><span class="val">952 PS</span><span class="lbl">Power</span></div>
+                <div class="spec-cell"><span class="val">260 km/h</span><span class="lbl">Top Speed</span></div>
+              </div>
+              <div class="d-flex gap-2 mt-auto">
+                <a href="model-details.html?id=taycan-turbo-s" class="btn-porsche btn-porsche-primary btn-sm-porsche w-50">View Details</a>
+                <a href="test-drive.html?vehicle=taycan-turbo-s" class="btn-porsche btn-porsche-outline btn-sm-porsche w-50">Book Drive</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up">
+          <div class="porsche-card">
+            <div class="card-media-box">
+              <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=800&q=80" alt="Cayenne Turbo GT" loading="lazy">
+              <span class="card-floating-badge">SUVs</span>
+              <button class="card-fav-btn" data-id="cayenne-turbo-gt" aria-label="Favourite"><i data-lucide="heart" class="w-4 h-4"></i></button>
+            </div>
+            <div class="card-body-content">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h3 class="card-model-name">Cayenne Turbo GT</h3>
+                <span class="badge bg-secondary font-mono small text-secondary">Petrol</span>
+              </div>
+              <div class="card-price-demo">₹ 2.70 Cr* <span class="small text-muted fw-normal">(Demonstration)</span></div>
+              <div class="card-spec-grid">
+                <div class="spec-cell"><span class="val">3.3s</span><span class="lbl">0-100</span></div>
+                <div class="spec-cell"><span class="val">659 PS</span><span class="lbl">Power</span></div>
+                <div class="spec-cell"><span class="val">305 km/h</span><span class="lbl">Top Speed</span></div>
+              </div>
+              <div class="d-flex gap-2 mt-auto">
+                <a href="model-details.html?id=cayenne-turbo-gt" class="btn-porsche btn-porsche-primary btn-sm-porsche w-50">View Details</a>
+                <a href="test-drive.html?vehicle=cayenne-turbo-gt" class="btn-porsche btn-porsche-outline btn-sm-porsche w-50">Book Drive</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up">
+          <div class="porsche-card">
+            <div class="card-media-box">
+              <img src="https://images.unsplash.com/photo-1555353540-64580b51c258?auto=format&fit=crop&w=800&q=80" alt="Panamera Turbo E-Hybrid" loading="lazy">
+              <span class="card-floating-badge">Sedans</span>
+              <button class="card-fav-btn" data-id="panamera-turbo-e-hybrid" aria-label="Favourite"><i data-lucide="heart" class="w-4 h-4"></i></button>
+            </div>
+            <div class="card-body-content">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h3 class="card-model-name">Panamera Turbo E-Hybrid</h3>
+                <span class="badge bg-secondary font-mono small text-secondary">Hybrid</span>
+              </div>
+              <div class="card-price-demo">₹ 2.38 Cr* <span class="small text-muted fw-normal">(Demonstration)</span></div>
+              <div class="card-spec-grid">
+                <div class="spec-cell"><span class="val">3.2s</span><span class="lbl">0-100</span></div>
+                <div class="spec-cell"><span class="val">680 PS</span><span class="lbl">Power</span></div>
+                <div class="spec-cell"><span class="val">315 km/h</span><span class="lbl">Top Speed</span></div>
+              </div>
+              <div class="d-flex gap-2 mt-auto">
+                <a href="model-details.html?id=panamera-turbo-e-hybrid" class="btn-porsche btn-porsche-primary btn-sm-porsche w-50">View Details</a>
+                <a href="test-drive.html?vehicle=panamera-turbo-e-hybrid" class="btn-porsche btn-porsche-outline btn-sm-porsche w-50">Book Drive</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up">
+          <div class="porsche-card">
+            <div class="card-media-box">
+              <img src="https://images.unsplash.com/photo-1621112904887-419379ce6824?auto=format&fit=crop&w=800&q=80" alt="718 Cayman GT4 RS" loading="lazy">
+              <span class="card-floating-badge">Sports Cars</span>
+              <button class="card-fav-btn" data-id="718-cayman-gt4-rs" aria-label="Favourite"><i data-lucide="heart" class="w-4 h-4"></i></button>
+            </div>
+            <div class="card-body-content">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h3 class="card-model-name">718 Cayman GT4 RS</h3>
+                <span class="badge bg-secondary font-mono small text-secondary">Petrol</span>
+              </div>
+              <div class="card-price-demo">₹ 2.54 Cr* <span class="small text-muted fw-normal">(Demonstration)</span></div>
+              <div class="card-spec-grid">
+                <div class="spec-cell"><span class="val">3.4s</span><span class="lbl">0-100</span></div>
+                <div class="spec-cell"><span class="val">500 PS</span><span class="lbl">Power</span></div>
+                <div class="spec-cell"><span class="val">315 km/h</span><span class="lbl">Top Speed</span></div>
+              </div>
+              <div class="d-flex gap-2 mt-auto">
+                <a href="model-details.html?id=718-cayman-gt4-rs" class="btn-porsche btn-porsche-primary btn-sm-porsche w-50">View Details</a>
+                <a href="test-drive.html?vehicle=718-cayman-gt4-rs" class="btn-porsche btn-porsche-outline btn-sm-porsche w-50">Book Drive</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up">
+          <div class="porsche-card">
+            <div class="card-media-box">
+              <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=800&q=80" alt="Macan Turbo EV" loading="lazy">
+              <span class="card-floating-badge">Electric Vehicles</span>
+              <button class="card-fav-btn" data-id="macan-electric-turbo" aria-label="Favourite"><i data-lucide="heart" class="w-4 h-4"></i></button>
+            </div>
+            <div class="card-body-content">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h3 class="card-model-name">Macan Turbo EV</h3>
+                <span class="badge bg-secondary font-mono small text-secondary">Electric</span>
+              </div>
+              <div class="card-price-demo">₹ 1.65 Cr* <span class="small text-muted fw-normal">(Demonstration)</span></div>
+              <div class="card-spec-grid">
+                <div class="spec-cell"><span class="val">3.3s</span><span class="lbl">0-100</span></div>
+                <div class="spec-cell"><span class="val">639 PS</span><span class="lbl">Power</span></div>
+                <div class="spec-cell"><span class="val">260 km/h</span><span class="lbl">Top Speed</span></div>
+              </div>
+              <div class="d-flex gap-2 mt-auto">
+                <a href="model-details.html?id=macan-electric-turbo" class="btn-porsche btn-porsche-primary btn-sm-porsche w-50">View Details</a>
+                <a href="test-drive.html?vehicle=macan-electric-turbo" class="btn-porsche btn-porsche-outline btn-sm-porsche w-50">Book Drive</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up">
+          <div class="porsche-card">
+            <div class="card-media-box">
+              <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80" alt="911 Dakar" loading="lazy">
+              <span class="card-floating-badge">Sports Cars</span>
+              <button class="card-fav-btn" data-id="911-dakar" aria-label="Favourite"><i data-lucide="heart" class="w-4 h-4"></i></button>
+            </div>
+            <div class="card-body-content">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h3 class="card-model-name">911 Dakar</h3>
+                <span class="badge bg-secondary font-mono small text-secondary">Petrol</span>
+              </div>
+              <div class="card-price-demo">₹ 3.70 Cr* <span class="small text-muted fw-normal">(Demonstration)</span></div>
+              <div class="card-spec-grid">
+                <div class="spec-cell"><span class="val">3.4s</span><span class="lbl">0-100</span></div>
+                <div class="spec-cell"><span class="val">480 PS</span><span class="lbl">Power</span></div>
+                <div class="spec-cell"><span class="val">240 km/h</span><span class="lbl">Top Speed</span></div>
+              </div>
+              <div class="d-flex gap-2 mt-auto">
+                <a href="model-details.html?id=911-dakar" class="btn-porsche btn-porsche-primary btn-sm-porsche w-50">View Details</a>
+                <a href="test-drive.html?vehicle=911-dakar" class="btn-porsche btn-porsche-outline btn-sm-porsche w-50">Book Drive</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up">
+          <div class="porsche-card">
+            <div class="card-media-box">
+              <img src="https://images.unsplash.com/photo-1567818735868-e71b99932e29?auto=format&fit=crop&w=800&q=80" alt="911 Carrera GTS T-Hybrid" loading="lazy">
+              <span class="card-floating-badge">Sports Cars</span>
+              <button class="card-fav-btn" data-id="911-carrera-gts-t-hybrid" aria-label="Favourite"><i data-lucide="heart" class="w-4 h-4"></i></button>
+            </div>
+            <div class="card-body-content">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h3 class="card-model-name">911 Carrera GTS T-Hybrid</h3>
+                <span class="badge bg-secondary font-mono small text-secondary">Hybrid</span>
+              </div>
+              <div class="card-price-demo">₹ 2.75 Cr* <span class="small text-muted fw-normal">(Demonstration)</span></div>
+              <div class="card-spec-grid">
+                <div class="spec-cell"><span class="val">3.0s</span><span class="lbl">0-100</span></div>
+                <div class="spec-cell"><span class="val">541 PS</span><span class="lbl">Power</span></div>
+                <div class="spec-cell"><span class="val">312 km/h</span><span class="lbl">Top Speed</span></div>
+              </div>
+              <div class="d-flex gap-2 mt-auto">
+                <a href="model-details.html?id=911-carrera-gts-t-hybrid" class="btn-porsche btn-porsche-primary btn-sm-porsche w-50">View Details</a>
+                <a href="test-drive.html?vehicle=911-carrera-gts-t-hybrid" class="btn-porsche btn-porsche-outline btn-sm-porsche w-50">Book Drive</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 9 -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up">
+          <div class="porsche-card">
+            <div class="card-media-box">
+              <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80" alt="Panamera GTS Sport Turismo" loading="lazy">
+              <span class="card-floating-badge">Hatchbacks</span>
+              <button class="card-fav-btn" data-id="panamera-gts-sport-turismo" aria-label="Favourite"><i data-lucide="heart" class="w-4 h-4"></i></button>
+            </div>
+            <div class="card-body-content">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h3 class="card-model-name">Panamera GTS Shooting Brake</h3>
+                <span class="badge bg-secondary font-mono small text-secondary">Petrol</span>
+              </div>
+              <div class="card-price-demo">₹ 2.15 Cr* <span class="small text-muted fw-normal">(Demonstration)</span></div>
+              <div class="card-spec-grid">
+                <div class="spec-cell"><span class="val">3.8s</span><span class="lbl">0-100</span></div>
+                <div class="spec-cell"><span class="val">500 PS</span><span class="lbl">Power</span></div>
+                <div class="spec-cell"><span class="val">300 km/h</span><span class="lbl">Top Speed</span></div>
+              </div>
+              <div class="d-flex gap-2 mt-auto">
+                <a href="model-details.html?id=panamera-gts-sport-turismo" class="btn-porsche btn-porsche-primary btn-sm-porsche w-50">View Details</a>
+                <a href="test-drive.html?vehicle=panamera-gts-sport-turismo" class="btn-porsche btn-porsche-outline btn-sm-porsche w-50">Book Drive</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- No Results Feedback -->
+      <div id="noResultsBox" class="text-center py-5 d-none">
+        <i data-lucide="search-x" class="w-12 h-12 text-red mb-3 mx-auto"></i>
+        <h4 class="font-display text-white mb-2">No Matching Vehicles Found</h4>
+        <p class="text-muted">Try adjusting your filters, transmission type, or search keyword.</p>
+        <button class="btn-porsche btn-porsche-primary" onclick="resetAllFilters()">Reset All Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Footer Mount -->
+  <div class="footer-mount"></div>
+
+  <!-- CDNs: Bootstrap 5 JS, AOS JS, Lucide Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Porsche Logic -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const container = document.getElementById("modelsCardsContainer");
+      const searchInput = document.getElementById("modelSearchInput");
+      const fuelFilter = document.getElementById("fuelFilter");
+      const transFilter = document.getElementById("transFilter");
+      const sortBy = document.getElementById("sortBy");
+      const countEl = document.getElementById("vehicleCount");
+      const noResultsBox = document.getElementById("noResultsBox");
+
+      // Check URL parameters (e.g. ?category=SUVs)
+      const urlParams = new URLSearchParams(window.location.search);
+      let selectedCategory = urlParams.get("category") || "all";
+
+      // Highlight matching category pill
+      document.querySelectorAll("#categoryPillContainer .filter-pill-btn").forEach(btn => {
+        if (btn.dataset.category.toLowerCase() === selectedCategory.toLowerCase()) {
+          btn.classList.add("active");
+        } else {
+          btn.classList.remove("active");
+        }
+      });
+
+      function renderVehicles() {
+        let list = [...PORSCHE_DATA.vehicles];
+
+        // Category filter
+        if (selectedCategory !== "all") {
+          list = list.filter(v => v.category.toLowerCase() === selectedCategory.toLowerCase());
+        }
+
+        // Fuel filter
+        const fuel = fuelFilter.value;
+        if (fuel !== "all") {
+          list = list.filter(v => v.fuelType.toLowerCase() === fuel.toLowerCase());
+        }
+
+        // Transmission filter
+        const trans = transFilter.value;
+        if (trans !== "all") {
+          list = list.filter(v => v.transmission.toLowerCase().includes(trans.toLowerCase()));
+        }
+
+        // Search text
+        const query = searchInput.value.trim().toLowerCase();
+        if (query) {
+          list = list.filter(v => 
+            v.name.toLowerCase().includes(query) || 
+            v.category.toLowerCase().includes(query) ||
+            v.headline.toLowerCase().includes(query)
+          );
+        }
+
+        // Sorting
+        const sortVal = sortBy.value;
+        if (sortVal === "price-asc") {
+          list.sort((a, b) => a.priceNum - b.priceNum);
+        } else if (sortVal === "price-desc") {
+          list.sort((a, b) => b.priceNum - a.priceNum);
+        } else if (sortVal === "power") {
+          list.sort((a, b) => parseInt(b.power) - parseInt(a.power));
+        } else if (sortVal === "acceleration") {
+          list.sort((a, b) => parseFloat(a.acceleration) - parseFloat(b.acceleration));
+        }
+
+        // Update count
+        countEl.textContent = list.length;
+
+        if (list.length === 0) {
+          container.innerHTML = "";
+          noResultsBox.classList.remove("d-none");
+          return;
+        }
+
+        noResultsBox.classList.add("d-none");
+
+        container.innerHTML = list.map(v => {
+          const isFav = PorscheState.isFavourite(v.id);
+          const inCompare = PorscheState.getComparison().includes(v.id);
+          return `
+            <div class="col-lg-4 col-md-6" data-aos="fade-up">
+              <div class="porsche-card">
+                <div class="card-media-box">
+                  <img src="${v.heroImage}" alt="${v.name}" loading="lazy">
+                  <span class="card-floating-badge">${v.category}</span>
+                  <button class="card-fav-btn ${isFav ? 'active' : ''}" data-id="${v.id}" aria-label="Favourite">
+                    <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-current' : ''}"></i>
+                  </button>
+                </div>
+                <div class="card-body-content">
+                  <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h3 class="card-model-name">${v.name}</h3>
+                    <span class="badge bg-secondary font-mono small text-secondary">${v.fuelType}</span>
+                  </div>
+                  <div class="card-price-demo">${v.priceDemo} <span class="small text-muted fw-normal">(Demonstration)</span></div>
+                  
+                  <div class="card-spec-grid">
+                    <div class="spec-cell">
+                      <span class="val">${v.acceleration.split(' ')[0]}</span>
+                      <span class="lbl">0-100</span>
+                    </div>
+                    <div class="spec-cell">
+                      <span class="val">${v.power.split(' ')[0]}</span>
+                      <span class="lbl">Power</span>
+                    </div>
+                    <div class="spec-cell">
+                      <span class="val">${v.topSpeed}</span>
+                      <span class="lbl">Top Speed</span>
+                    </div>
+                  </div>
+
+                  <div class="small font-mono text-muted mb-3 d-flex align-items-center justify-content-between">
+                    <span><i data-lucide="gauge" class="w-3 h-3 text-red me-1"></i> ${v.efficiency}</span>
+                    <button class="btn btn-sm btn-link text-white p-0 toggle-compare-btn font-mono" data-id="${v.id}">
+                      ${inCompare ? '<i data-lucide="check" class="w-3 h-3 text-red"></i> Compared' : '+ Compare'}
+                    </button>
+                  </div>
+
+                  <div class="d-flex gap-2 mt-auto">
+                    <a href="model-details.html?id=${v.id}" class="btn-porsche btn-porsche-primary btn-sm-porsche w-50">View Details</a>
+                    <a href="test-drive.html?vehicle=${v.id}" class="btn-porsche btn-porsche-outline btn-sm-porsche w-50">Book Drive</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        lucide.createIcons();
+
+        // Bind compare button inside card
+        container.querySelectorAll(".toggle-compare-btn").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            PorscheState.toggleComparison(btn.dataset.id);
+            renderVehicles();
+          });
+        });
+      }
+
+      // Event Listeners for Filters
+      searchInput.addEventListener("input", renderVehicles);
+      fuelFilter.addEventListener("change", renderVehicles);
+      transFilter.addEventListener("change", renderVehicles);
+      sortBy.addEventListener("change", renderVehicles);
+
+      document.querySelectorAll("#categoryPillContainer .filter-pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#categoryPillContainer .filter-pill-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedCategory = btn.dataset.category;
+          renderVehicles();
+        });
+      });
+
+      document.getElementById("resetFiltersBtn").addEventListener("click", resetAllFilters);
+
+      window.resetAllFilters = function() {
+        searchInput.value = "";
+        fuelFilter.value = "all";
+        transFilter.value = "all";
+        sortBy.value = "featured";
+        selectedCategory = "all";
+        document.querySelectorAll("#categoryPillContainer .filter-pill-btn").forEach(b => b.classList.remove("active"));
+        document.querySelector('#categoryPillContainer [data-category="all"]').classList.add("active");
+        renderVehicles();
+      };
+
+      renderVehicles();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>Porsche India | Official Experience – 2026</title>
+  <meta name="description" content="Discover the complete 2026 Porsche India vehicle lineup: 911 GT3 RS, Taycan Turbo S, Panamera, Cayenne Turbo GT and Macan EV. Book test drives at Mumbai, Delhi, Bengaluru and Hyderabad ateliers.">
+
+  <!-- CDNs: Bootstrap 5, Swiper, AOS, Lucide Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css"/>
+  
+  <!-- Custom Luxury Automotive Stylesheet -->
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <!-- Dynamic Header Mount -->
+  <div class="header-mount"></div>
+
+  <!-- SECTION 1: FULL-SCREEN CINEMATIC HERO -->
+  <section class="hero-cinematic">
+    <div class="hero-media-wrapper">
+      <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=85" id="heroBgVideo">
+        <source src="vido/7154209-hd_1920_1080_25fps.mp4" type="video/mp4">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=85" alt="Porsche 911 Cinematic Showroom" id="heroBgImage">
+      </video>
+    </div>
+    <div class="hero-overlay"></div>
+    <canvas id="heroCanvas" class="hero-canvas"></canvas>
+
+    <div class="container-fluid px-lg-5 px-3 hero-content">
+      <div class="row align-items-center">
+        <div class="col-lg-8" data-aos="fade-up" data-aos-duration="1000">
+          <div class="section-label">THE 2026 COLLECTION</div>
+          <h1 class="display-title mb-4">
+            DRIVEN BEYOND <br>
+            <span class="text-red">EXPECTATIONS.</span>
+          </h1>
+          <p class="fs-5 text-secondary mb-5" style="max-width: 620px;">
+            Where motorsport obsession meets tomorrow's electric engineering. Explore unprecedented lateral G-forces, sculpted aerodynamics, and bespoke German performance crafted for Indian asphalt.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3 align-items-center">
+            <a href="models.html" class="btn-porsche btn-porsche-primary">
+              <i data-lucide="compass" class="w-4 h-4"></i> Explore New Models
+            </a>
+            <a href="test-drive.html" class="btn-porsche btn-porsche-outline">
+              <i data-lucide="steering-wheel" class="w-4 h-4"></i> Book a Test Drive
+            </a>
+            <a href="home-2.html" class="btn-porsche btn-porsche-outline text-muted" style="border-style: dashed;">
+              <i data-lucide="zap" class="w-4 h-4 text-red"></i> Switch to Home 2
+            </a>
+          </div>
+
+          <!-- Hero Telemetry Spec Strip -->
+          <div class="hero-spec-strip" data-aos="fade-up" data-aos-delay="300">
+            <div class="spec-item-box">
+              <span class="spec-val">3.2s</span>
+              <span class="spec-lbl">0 – 100 km/h</span>
+            </div>
+            <div class="spec-item-box">
+              <span class="spec-val">525 PS</span>
+              <span class="spec-lbl">Motorsport Power</span>
+            </div>
+            <div class="spec-item-box">
+              <span class="spec-val">296 km/h</span>
+              <span class="spec-lbl">Track Velocity</span>
+            </div>
+            <div class="spec-item-box">
+              <span class="spec-val">800V</span>
+              <span class="spec-lbl">E-Performance Architecture</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: NEW ARRIVALS & NEW MODELS SHOWCASE -->
+  <section class="py-5 bg-secondary position-relative" id="new-models">
+    <div class="container-fluid px-lg-5 px-3 py-4">
+      <div class="d-flex flex-wrap align-items-end justify-content-between mb-5" data-aos="fade-up">
+        <div>
+          <div class="section-label">NEW MODELS & ARRIVALS 2026</div>
+          <h2 class="font-display display-6 mb-0">EXPLORE NEW MODELS & BENCHMARKS OF POWER</h2>
+        </div>
+        <div class="d-flex gap-2 mt-3 mt-md-0">
+          <div class="swiper-button-prev-custom nav-icon-btn" id="arrivalsPrev" role="button" aria-label="Previous Vehicle">
+            <i data-lucide="chevron-left" class="w-4 h-4 icon-flip"></i>
+          </div>
+          <div class="swiper-button-next-custom nav-icon-btn" id="arrivalsNext" role="button" aria-label="Next Vehicle">
+            <i data-lucide="chevron-right" class="w-4 h-4 icon-flip"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Swiper Slider for New Arrivals -->
+      <div class="swiper arrivalsSwiper" data-aos="fade-up" data-aos-delay="200">
+        <div class="swiper-wrapper" id="newArrivalsContainer">
+          <!-- Populated via JS with 911 GT3 RS, Taycan Turbo S, Cayenne Turbo GT -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: FEATURED VEHICLE COLLECTION (EDITORIAL ASYMMETRIC) -->
+  <section class="py-5 position-relative">
+    <div class="container-fluid px-lg-5 px-3 py-4">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6" data-aos="fade-right">
+          <div class="editorial-img-box position-relative" style="height: 520px;">
+            <img src="https://images.unsplash.com/photo-1621112904887-419379ce6824?auto=format&fit=crop&w=1200&q=85" alt="Porsche 718 Cayman GT4 RS Track">
+            <span class="card-floating-badge" style="top: 20px; left: 20px;">Mid-Engine Benchmark</span>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="section-label">FEATURED SPOTLIGHT</div>
+          <h2 class="font-display display-5 mb-3">718 CAYMAN GT4 RS</h2>
+          <p class="text-red font-mono fs-4 fw-bold mb-4">Starting ₹ 2.54 Cr* <span class="text-muted small fw-normal">(Demonstration Price)</span></p>
+          <p class="text-secondary mb-4">
+            Born from the racetrack, tuned for the senses. Side process air intakes positioned precisely behind driver ears funnel induction roar directly into the cabin as the 4.0-litre naturally aspirated flat-six screams to its 9,000 RPM crescendo.
+          </p>
+          
+          <div class="row g-3 mb-4">
+            <div class="col-4">
+              <div class="p-3 bg-surface border border-light rounded">
+                <div class="font-mono fs-4 fw-bold text-white">500 PS</div>
+                <div class="small text-muted text-uppercase">Peak Output</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="p-3 bg-surface border border-light rounded">
+                <div class="font-mono fs-4 fw-bold text-white">3.4s</div>
+                <div class="small text-muted text-uppercase">0 – 100 km/h</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="p-3 bg-surface border border-light rounded">
+                <div class="font-mono fs-4 fw-bold text-white">315 km/h</div>
+                <div class="small text-muted text-uppercase">Top Speed</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex gap-3 flex-wrap">
+            <a href="model-details.html?id=718-cayman-gt4-rs" class="btn-porsche btn-porsche-primary">
+              <i data-lucide="eye" class="w-4 h-4"></i> View Detailed Specs
+            </a>
+            <a href="test-drive.html?vehicle=718-cayman-gt4-rs" class="btn-porsche btn-porsche-outline">
+              <i data-lucide="calendar" class="w-4 h-4"></i> Reserve Atelier Slot
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: EXPLORE BY CATEGORY -->
+  <section class="py-5 bg-secondary">
+    <div class="container-fluid px-lg-5 px-3 py-4">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <div class="section-label justify-content-center">CHOOSE YOUR DISCIPLINE</div>
+        <h2 class="font-display display-6">EXPLORE BY CATEGORY</h2>
+        <p class="text-muted small">Select your driving paradigm to discover tailored engineered icons.</p>
+      </div>
+
+      <div class="row g-4" data-aos="fade-up" data-aos-delay="150">
+        <!-- SUV -->
+        <div class="col-lg-4 col-md-6">
+          <div class="porsche-card h-100">
+            <div class="card-media-box">
+              <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=800&q=80" alt="Porsche SUV">
+              <span class="card-floating-badge">SUV</span>
+            </div>
+            <div class="card-body-content">
+              <h3 class="card-model-name">Cayenne & Macan Series</h3>
+              <p class="text-muted small mb-3">Uncompromising sports car dynamics blended with commanding stance, off-road intelligence and daily luxury.</p>
+              <a href="models.html?category=SUVs" class="btn-porsche btn-porsche-outline btn-sm-porsche mt-auto">Browse SUVs</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sedan / Executive -->
+        <div class="col-lg-4 col-md-6">
+          <div class="porsche-card h-100">
+            <div class="card-media-box">
+              <img src="https://images.unsplash.com/photo-1555353540-64580b51c258?auto=format&fit=crop&w=800&q=80" alt="Porsche Saloon">
+              <span class="card-floating-badge">Sedan</span>
+            </div>
+            <div class="card-body-content">
+              <h3 class="card-model-name">Panamera Saloon</h3>
+              <p class="text-muted small mb-3">Masterclass in executive grand touring. Up to 680 PS with Porsche Active Ride counter-banking suspension.</p>
+              <a href="models.html?category=Sedans" class="btn-porsche btn-porsche-outline btn-sm-porsche mt-auto">Browse Sedans</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sports Cars / Coupes -->
+        <div class="col-lg-4 col-md-6">
+          <div class="porsche-card h-100">
+            <div class="card-media-box">
+              <img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=800&q=80" alt="Porsche Sports Car">
+              <span class="card-floating-badge">Sports Cars</span>
+            </div>
+            <div class="card-body-content">
+              <h3 class="card-model-name">911 & 718 Cayman</h3>
+              <p class="text-muted small mb-3">The quintessential sports car lineage. Rear-engine purity, razor-sharp downforce, and iconic silhouette.</p>
+              <a href="models.html?category=Sports%20Cars" class="btn-porsche btn-porsche-outline btn-sm-porsche mt-auto">Browse Sports Cars</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Electric -->
+        <div class="col-lg-6 col-md-6">
+          <div class="porsche-card h-100">
+            <div class="card-media-box">
+              <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=800&q=80" alt="Porsche Electric">
+              <span class="card-floating-badge">Electric</span>
+            </div>
+            <div class="card-body-content">
+              <h3 class="card-model-name">Taycan & Macan EV</h3>
+              <p class="text-muted small mb-3">800-volt high-speed battery architecture delivering repeatable launch control without thermal degradation.</p>
+              <a href="models.html?category=Electric%20Vehicles" class="btn-porsche btn-porsche-outline btn-sm-porsche mt-auto">Browse Electric</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shooting Brake / Hatchback -->
+        <div class="col-lg-6 col-md-12">
+          <div class="porsche-card h-100">
+            <div class="card-media-box">
+              <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80" alt="Porsche Shooting Brake">
+              <span class="card-floating-badge">Hatchback / Shooting Brake</span>
+            </div>
+            <div class="card-body-content">
+              <h3 class="card-model-name">Panamera Sport Turismo</h3>
+              <p class="text-muted small mb-3">Five doors, cavernous rear cargo volume, and the visceral howl of a 4.0L twin-turbocharged V8 engine.</p>
+              <a href="models.html?category=Hatchbacks" class="btn-porsche btn-porsche-outline btn-sm-porsche mt-auto">Browse Hatchbacks</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: PREMIUM SPECIFICATIONS TABLE -->
+  <section class="py-5 position-relative">
+    <div class="container-fluid px-lg-5 px-3 py-4">
+      <div class="d-flex flex-wrap align-items-end justify-content-between mb-4" data-aos="fade-up">
+        <div>
+          <div class="section-label">TELEMETRY & DYNAMICS</div>
+          <h2 class="font-display display-6">2026 FLAGSHIP BENCHMARKS</h2>
+        </div>
+        <p class="text-muted font-mono small">*Demonstration data for illustrative 2026 specs</p>
+      </div>
+
+      <div class="table-responsive" data-aos="fade-up" data-aos-delay="100">
+        <table class="specs-table">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Powertrain</th>
+              <th>0 – 100 km/h</th>
+              <th>System Power</th>
+              <th>Top Track Speed</th>
+              <th>Efficiency / Range</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong class="text-white">911 GT3 RS</strong></td>
+              <td>4.0L Naturally Aspirated Boxer 6</td>
+              <td class="font-mono text-red">3.2s</td>
+              <td class="font-mono">525 PS</td>
+              <td class="font-mono">296 km/h</td>
+              <td>7.4 km/l WLTP</td>
+              <td><a href="model-details.html?id=911-gt3-rs" class="btn btn-sm btn-outline-light py-1 px-3">Specs</a></td>
+            </tr>
+            <tr>
+              <td><strong class="text-white">Taycan Turbo S</strong></td>
+              <td>Dual Permanent Magnet Motors (800V)</td>
+              <td class="font-mono text-red">2.4s</td>
+              <td class="font-mono">952 PS</td>
+              <td class="font-mono">260 km/h</td>
+              <td>630 km Range</td>
+              <td><a href="model-details.html?id=taycan-turbo-s" class="btn btn-sm btn-outline-light py-1 px-3">Specs</a></td>
+            </tr>
+            <tr>
+              <td><strong class="text-white">Cayenne Turbo GT</strong></td>
+              <td>4.0L Bi-Turbo V8</td>
+              <td class="font-mono text-red">3.3s</td>
+              <td class="font-mono">659 PS</td>
+              <td class="font-mono">305 km/h</td>
+              <td>7.1 km/l WLTP</td>
+              <td><a href="model-details.html?id=cayenne-turbo-gt" class="btn btn-sm btn-outline-light py-1 px-3">Specs</a></td>
+            </tr>
+            <tr>
+              <td><strong class="text-white">Panamera Turbo E-Hybrid</strong></td>
+              <td>4.0L Twin-Turbo V8 + E-Motor</td>
+              <td class="font-mono text-red">3.2s</td>
+              <td class="font-mono">680 PS</td>
+              <td class="font-mono">315 km/h</td>
+              <td>91 km Pure EV</td>
+              <td><a href="model-details.html?id=panamera-turbo-e-hybrid" class="btn btn-sm btn-outline-light py-1 px-3">Specs</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8 & 9: FEATURED OFFERS & FINANCE BENEFITS -->
+  <section class="py-5 bg-secondary position-relative">
+    <div class="container-fluid px-lg-5 px-3 py-4">
+      <div class="row align-items-center g-5 mb-5">
+        <div class="col-lg-6" data-aos="fade-right">
+          <div class="section-label">EXCLUSIVE PRIVILEGES</div>
+          <h2 class="font-display display-6 mb-4">THE 2026 SOVEREIGN OWNERSHIP PROGRAM</h2>
+          <p class="text-secondary mb-4">
+            Securing a Porsche in India transcends acquisition: it is an induction into motorsport prestige. Enjoy bespoke financial engineering tailored via Porsche Financial Services.
+          </p>
+          <ul class="list-unstyled d-flex flex-column gap-3 mb-4 font-mono text-secondary">
+            <li class="d-flex align-items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-red"></i> 6.99% Demonstrative APR with flexible balloon payment options</li>
+            <li class="d-flex align-items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-red"></i> 3-Year Complimentary Porsche Scheduled Maintenance & Roadside Assist</li>
+            <li class="d-flex align-items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-red"></i> Dedicated Atelier Concierge for bespoke CXX factory customizations</li>
+            <li class="d-flex align-items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-red"></i> Assured Buyback Guarantee up to 65% after 36 months</li>
+          </ul>
+          <a href="offers.html" class="btn-porsche btn-porsche-primary">
+            <i data-lucide="tag" class="w-4 h-4"></i> Explore All Offers
+          </a>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="editorial-img-box position-relative" style="height: 440px;">
+            <img src="https://images.unsplash.com/photo-1506015391300-4802dc74de2e?auto=format&fit=crop&w=1200&q=85" alt="Porsche Handover & Luxury Ownership">
+            <div class="position-absolute bottom-0 start-0 w-100 p-4 bg-glass border-top border-light">
+              <span class="font-mono text-red text-uppercase small d-block">Handover Experience</span>
+              <span class="text-white fs-5 fw-bold font-display">Bespoke Delivery Ceremony at Premier Ateliers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 10: SHOWROOM EXPERIENCE (ATELIER LOCATIONS) -->
+  <section class="py-5 position-relative">
+    <div class="container-fluid px-lg-5 px-3 py-4">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 order-lg-2" data-aos="fade-left">
+          <div class="section-label">SPATIAL IMMERSION</div>
+          <h2 class="font-display display-6 mb-4">THE ATELIER EXPERIENCE</h2>
+          <p class="text-secondary mb-4">
+            Step into our architectural sanctuaries in Mumbai BKC, New Delhi Aerocity, Bengaluru UB City, and Jubilee Hills Hyderabad. Immerse yourself in physical Paint-to-Sample material palettes, Race-Tex leather selections, and 350 kW DC charging lounges.
+          </p>
+          <div class="d-flex flex-column gap-3 mb-4">
+            <div class="p-3 bg-surface border border-light rounded d-flex align-items-center justify-content-between">
+              <div>
+                <strong class="text-white d-block">Porsche Centre Mumbai Flagship</strong>
+                <span class="small text-muted font-mono">Bandra Kurla Complex (BKC)</span>
+              </div>
+              <a href="contact.html" class="btn-porsche btn-porsche-outline btn-sm-porsche">Visit Atelier</a>
+            </div>
+            <div class="p-3 bg-surface border border-light rounded d-flex align-items-center justify-content-between">
+              <div>
+                <strong class="text-white d-block">Porsche Centre Delhi Atelier</strong>
+                <span class="small text-muted font-mono">Aerocity Worldmark 3</span>
+              </div>
+              <a href="contact.html" class="btn-porsche btn-porsche-outline btn-sm-porsche">Visit Atelier</a>
+            </div>
+          </div>
+          <a href="contact.html" class="btn-porsche btn-porsche-primary">
+            <i data-lucide="map-pin" class="w-4 h-4"></i> View All 4 Ateliers
+          </a>
+        </div>
+        <div class="col-lg-6 order-lg-1" data-aos="fade-right">
+          <div class="editorial-img-box" style="height: 480px;">
+            <img src="https://images.unsplash.com/photo-1508974239320-0a029497e820?auto=format&fit=crop&w=1200&q=85" alt="Porsche Showroom Studio Architecture">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 11: CUSTOMER TESTIMONIALS -->
+  <section class="py-5 bg-secondary">
+    <div class="container-fluid px-lg-5 px-3 py-4">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <div class="section-label justify-content-center">OWNERS' CIRCLE</div>
+        <h2 class="font-display display-6">VOICES OF EXTRAORDINARY PASSION</h2>
+      </div>
+
+      <div class="row g-4" data-aos="fade-up" data-aos-delay="150" id="testimonialsGrid">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 12: CINEMATIC TEST DRIVE CALL TO ACTION -->
+  <section class="cta-banner-section py-5">
+    <div class="cta-bg-media">
+      <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1600&q=85">
+        <source src="vido/2165-155327596_medium.mp4" type="video/mp4">
+        <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1600&q=85" alt="Porsche Test Drive on Open Highway">
+      </video>
+    </div>
+    <div class="cta-overlay"></div>
+    <div class="container-fluid px-lg-5 px-3 position-relative z-3">
+      <div class="col-lg-7" data-aos="fade-up">
+        <div class="section-label">UNLEASH THE SENSES</div>
+        <h2 class="font-display display-5 mb-3">FEEL THE FORCE OF GERMAN MOTORSPORT ENGINEERING</h2>
+        <p class="fs-5 text-secondary mb-4">
+          The sound of the flat-six, the instantaneous surge of dual electric motors, the telepathic response of the steering wheel. Book your bespoke test drive session with a Porsche Certified Driving Consultant.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="test-drive.html" class="btn-porsche btn-porsche-primary">
+            <i data-lucide="steering-wheel" class="w-4 h-4"></i> Reserve Your Test Drive
+          </a>
+          <a href="contact.html" class="btn-porsche btn-porsche-outline">
+            <i data-lucide="map-pin" class="w-4 h-4"></i> Find Nearby Showroom
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Footer Mount -->
+  <div class="footer-mount"></div>
+
+  <!-- CDNs: Bootstrap 5 JS, Swiper JS, AOS JS, Lucide Icons, Three.js -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Porsche Logic -->
+  <script src="js/data.js"></script>
+  <script src="js/three-hero.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Initialize Three.js Hero Canvas
+      initPorscheThreeHero("heroCanvas");
+
+      // Render New Arrivals Swiper Cards
+      const arrivalsContainer = document.getElementById("newArrivalsContainer");
+      if (arrivalsContainer && PORSCHE_DATA.vehicles) {
+        arrivalsContainer.innerHTML = PORSCHE_DATA.vehicles.slice(0, 4).map(v => `
+          <div class="swiper-slide">
+            <div class="porsche-card">
+              <div class="card-media-box">
+                <img src="${v.heroImage}" alt="${v.name}">
+                <span class="card-floating-badge">${v.badge}</span>
+                <button class="card-fav-btn ${PorscheState.isFavourite(v.id) ? 'active' : ''}" data-id="${v.id}" aria-label="Save to Favourites">
+                  <i data-lucide="heart" class="w-4 h-4 ${PorscheState.isFavourite(v.id) ? 'fill-current' : ''}"></i>
+                </button>
+              </div>
+              <div class="card-body-content">
+                <h3 class="card-model-name">${v.name}</h3>
+                <div class="card-price-demo">${v.priceDemo} <span class="text-muted small fw-normal">(Demonstration)</span></div>
+                <div class="card-spec-grid">
+                  <div class="spec-cell">
+                    <span class="val">${v.acceleration.split(' ')[0]}</span>
+                    <span class="lbl">0-100 km/h</span>
+                  </div>
+                  <div class="spec-cell">
+                    <span class="val">${v.power.split(' ')[0]}</span>
+                    <span class="lbl">Output</span>
+                  </div>
+                  <div class="spec-cell">
+                    <span class="val">${v.topSpeed}</span>
+                    <span class="lbl">Top Speed</span>
+                  </div>
+                </div>
+                <div class="d-flex gap-2 mt-auto">
+                  <a href="model-details.html?id=${v.id}" class="btn-porsche btn-porsche-primary btn-sm-porsche w-50">Details</a>
+                  <a href="test-drive.html?vehicle=${v.id}" class="btn-porsche btn-porsche-outline btn-sm-porsche w-50">Test Drive</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join("");
+
+        // Initialize Arrivals Swiper
+        new Swiper(".arrivalsSwiper", {
+          slidesPerView: 1,
+          spaceBetween: 24,
+          navigation: {
+            nextEl: "#arrivalsNext",
+            prevEl: "#arrivalsPrev",
+          },
+          breakpoints: {
+            640: { slidesPerView: 2 },
+            1024: { slidesPerView: 3 },
+          }
+        });
+      }
+
+      // Render Testimonials
+      const testimonialsGrid = document.getElementById("testimonialsGrid");
+      if (testimonialsGrid && PORSCHE_DATA.testimonials) {
+        testimonialsGrid.innerHTML = PORSCHE_DATA.testimonials.map(t => `
+          <div class="col-lg-4 col-md-6">
+            <div class="porsche-card p-4 h-100">
+              <div class="d-flex align-items-center gap-1 text-red mb-3">
+                ${'<i data-lucide="star" class="w-4 h-4 fill-current"></i>'.repeat(t.rating)}
+              </div>
+              <p class="fs-6 fst-italic text-secondary mb-4">"${t.quote}"</p>
+              <div class="d-flex align-items-center gap-3 mt-auto pt-3 border-top border-light">
+                <img src="${t.avatar}" alt="${t.name}" class="rounded-circle" style="width: 48px; height: 48px; object-fit: cover; border: 2px solid var(--porsche-red);">
+                <div>
+                  <h6 class="font-display mb-0 text-white">${t.name}</h6>
+                  <span class="small font-mono text-red d-block">${t.model} Owner</span>
+                  <span class="small text-muted">${t.city}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>Book a Test Drive | Porsche India Official Experience 2026</title>
+  <meta name="description" content="Reserve a bespoke test drive in Mumbai, Delhi, Bengaluru or Hyderabad. Experience Porsche 911, Taycan, Cayenne, Panamera and Macan models firsthand.">
+
+  <!-- CDNs: Bootstrap 5, AOS, Lucide Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css"/>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <!-- Dynamic Header Mount -->
+  <div class="header-mount"></div>
+
+  <!-- HERO SECTION -->
+  <section class="page-header-hero">
+    <div class="hero-bg-media">
+      <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1920&q=85">
+        <source src="vido/1295-145209438_medium.mp4" type="video/mp4">
+        <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1920&q=85" alt="Porsche Test Drive Hero">
+      </video>
+    </div>
+    <div class="hero-overlay-layer"></div>
+    <div class="container-fluid px-lg-5 px-3 hero-content-layer">
+      <div class="col-lg-8" data-aos="fade-up">
+        <div class="section-label">DEMONSTRATION BOOKING</div>
+        <h1 class="display-title mb-3">TAKE COMMAND OF <br><span class="text-red">THE COCKPIT.</span></h1>
+        <p class="fs-5 text-secondary" style="max-width: 600px;">
+          Select your desired model, preferred atelier, and convenient time window. Your personal Porsche Certified Driving Consultant will prepare the vehicle to your specifications.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISUAL FLEET SELECTOR (8+ UNIQUE IMAGES) -->
+  <section class="py-4 bg-secondary border-bottom border-light">
+    <div class="container-fluid px-lg-5 px-3">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <span class="small font-mono text-uppercase text-red fw-bold">Select Demonstration Model:</span>
+        <span class="small text-muted font-mono">Click card to select instantly</span>
+      </div>
+      <div class="d-flex gap-3 overflow-x-auto pb-2" id="visualFleetSelector">
+        <div class="porsche-card flex-shrink-0 cursor-pointer fleet-pick-card active" data-id="911-gt3-rs" style="width: 220px;">
+          <div class="card-media-box" style="height: 120px;">
+            <img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=600&q=80" alt="911 GT3 RS">
+          </div>
+          <div class="p-2 text-center font-mono small">
+            <strong class="text-white d-block">911 GT3 RS</strong>
+            <span class="text-red">₹ 3.51 Cr*</span>
+          </div>
+        </div>
+        <div class="porsche-card flex-shrink-0 cursor-pointer fleet-pick-card" data-id="taycan-turbo-s" style="width: 220px;">
+          <div class="card-media-box" style="height: 120px;">
+            <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=600&q=80" alt="Taycan Turbo S">
+          </div>
+          <div class="p-2 text-center font-mono small">
+            <strong class="text-white d-block">Taycan Turbo S</strong>
+            <span class="text-red">₹ 2.52 Cr*</span>
+          </div>
+        </div>
+        <div class="porsche-card flex-shrink-0 cursor-pointer fleet-pick-card" data-id="cayenne-turbo-gt" style="width: 220px;">
+          <div class="card-media-box" style="height: 120px;">
+            <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=600&q=80" alt="Cayenne Turbo GT">
+          </div>
+          <div class="p-2 text-center font-mono small">
+            <strong class="text-white d-block">Cayenne Turbo GT</strong>
+            <span class="text-red">₹ 2.70 Cr*</span>
+          </div>
+        </div>
+        <div class="porsche-card flex-shrink-0 cursor-pointer fleet-pick-card" data-id="panamera-turbo-e-hybrid" style="width: 220px;">
+          <div class="card-media-box" style="height: 120px;">
+            <img src="https://images.unsplash.com/photo-1555353540-64580b51c258?auto=format&fit=crop&w=600&q=80" alt="Panamera Turbo E-Hybrid">
+          </div>
+          <div class="p-2 text-center font-mono small">
+            <strong class="text-white d-block">Panamera Hybrid</strong>
+            <span class="text-red">₹ 2.38 Cr*</span>
+          </div>
+        </div>
+        <div class="porsche-card flex-shrink-0 cursor-pointer fleet-pick-card" data-id="718-cayman-gt4-rs" style="width: 220px;">
+          <div class="card-media-box" style="height: 120px;">
+            <img src="https://images.unsplash.com/photo-1621112904887-419379ce6824?auto=format&fit=crop&w=600&q=80" alt="718 Cayman GT4 RS">
+          </div>
+          <div class="p-2 text-center font-mono small">
+            <strong class="text-white d-block">718 Cayman GT4 RS</strong>
+            <span class="text-red">₹ 2.54 Cr*</span>
+          </div>
+        </div>
+        <div class="porsche-card flex-shrink-0 cursor-pointer fleet-pick-card" data-id="macan-electric-turbo" style="width: 220px;">
+          <div class="card-media-box" style="height: 120px;">
+            <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=600&q=80" alt="Macan Turbo EV">
+          </div>
+          <div class="p-2 text-center font-mono small">
+            <strong class="text-white d-block">Macan Turbo EV</strong>
+            <span class="text-red">₹ 1.65 Cr*</span>
+          </div>
+        </div>
+        <div class="porsche-card flex-shrink-0 cursor-pointer fleet-pick-card" data-id="911-dakar" style="width: 220px;">
+          <div class="card-media-box" style="height: 120px;">
+            <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=600&q=80" alt="911 Dakar">
+          </div>
+          <div class="p-2 text-center font-mono small">
+            <strong class="text-white d-block">911 Dakar</strong>
+            <span class="text-red">₹ 3.70 Cr*</span>
+          </div>
+        </div>
+        <div class="porsche-card flex-shrink-0 cursor-pointer fleet-pick-card" data-id="911-carrera-gts-t-hybrid" style="width: 220px;">
+          <div class="card-media-box" style="height: 120px;">
+            <img src="https://images.unsplash.com/photo-1567818735868-e71b99932e29?auto=format&fit=crop&w=600&q=80" alt="911 Carrera GTS T-Hybrid">
+          </div>
+          <div class="p-2 text-center font-mono small">
+            <strong class="text-white d-block">911 Carrera GTS</strong>
+            <span class="text-red">₹ 2.75 Cr*</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING INTERFACE SECTION -->
+  <section class="py-5 position-relative">
+    <div class="container-fluid px-lg-5 px-3 py-4">
+      <div class="row g-5">
+        <!-- Left: Comprehensive Booking Form -->
+        <div class="col-lg-7" data-aos="fade-right">
+          <div class="p-4 p-lg-5 bg-surface border border-light rounded-lg shadow-lg">
+            <h3 class="font-display text-white mb-2">Configure Your Demonstration Session</h3>
+            <p class="text-muted small mb-4 font-mono">*Demonstration booking portal for 2026. Data will be saved to your Customer Dashboard.</p>
+
+            <form id="testDriveForm" novalidate>
+              <!-- 1. Vehicle Selection -->
+              <div class="form-group-porsche mb-4">
+                <label class="form-label-porsche"><i data-lucide="car" class="w-4 h-4 text-red me-1"></i> 1. Select Desired Vehicle *</label>
+                <select class="form-control-porsche" id="tdVehicleSelect" required>
+                  <!-- Populated via JS with vehicles -->
+                </select>
+              </div>
+
+              <!-- 2. Showroom Selection -->
+              <div class="form-group-porsche mb-4">
+                <label class="form-label-porsche"><i data-lucide="map-pin" class="w-4 h-4 text-red me-1"></i> 2. Preferred Atelier / Showroom *</label>
+                <select class="form-control-porsche" id="tdShowroomSelect" required>
+                  <option value="Porsche Centre Mumbai Flagship (BKC)">Porsche Centre Mumbai Flagship (Maker Maxity, BKC)</option>
+                  <option value="Porsche Centre Delhi Atelier (Aerocity)">Porsche Centre Delhi Atelier (Worldmark 3, Aerocity)</option>
+                  <option value="Porsche Centre Bengaluru (UB City)">Porsche Centre Bengaluru (The Collection, UB City)</option>
+                  <option value="Porsche Centre Hyderabad (Jubilee Hills)">Porsche Centre Hyderabad (Road 36, Jubilee Hills)</option>
+                </select>
+              </div>
+
+              <!-- 3. Date & Time Selection -->
+              <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <div class="form-group-porsche mb-0">
+                    <label class="form-label-porsche"><i data-lucide="calendar" class="w-4 h-4 text-red me-1"></i> 3. Preferred Date *</label>
+                    <input type="date" class="form-control-porsche" id="tdDateInput" required>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label-porsche"><i data-lucide="clock" class="w-4 h-4 text-red me-1"></i> 4. Preferred Slot *</label>
+                  <div class="timeslot-grid" id="timeslotContainer">
+                    <button type="button" class="timeslot-btn active" data-slot="10:00 AM">10:00 AM</button>
+                    <button type="button" class="timeslot-btn" data-slot="11:30 AM">11:30 AM</button>
+                    <button type="button" class="timeslot-btn" data-slot="02:00 PM">02:00 PM</button>
+                    <button type="button" class="timeslot-btn" data-slot="03:30 PM">03:30 PM</button>
+                    <button type="button" class="timeslot-btn" data-slot="05:00 PM">05:00 PM</button>
+                    <button type="button" class="timeslot-btn" data-slot="06:30 PM">06:30 PM</button>
+                  </div>
+                  <input type="hidden" id="selectedTimeSlot" value="10:00 AM">
+                </div>
+              </div>
+
+              <!-- 4. Customer Details -->
+              <div class="border-top border-light pt-4 mb-4">
+                <h5 class="font-display text-white mb-3">Customer Information</h5>
+                <div class="row g-3">
+                  <div class="col-md-12">
+                    <div class="form-group-porsche">
+                      <label class="form-label-porsche">Full Legal Name *</label>
+                      <input type="text" class="form-control-porsche" id="tdName" required placeholder="e.g. Arjun Singhania">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group-porsche">
+                      <label class="form-label-porsche">Email Address *</label>
+                      <input type="email" class="form-control-porsche" id="tdEmail" required placeholder="arjun@porsche-club.in">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group-porsche">
+                      <label class="form-label-porsche">Mobile Number *</label>
+                      <input type="tel" class="form-control-porsche" id="tdPhone" required placeholder="+91 98200 91100">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <div class="form-group-porsche">
+                      <label class="form-label-porsche">Driving Experience (Optional)</label>
+                      <select class="form-control-porsche" id="tdExperience">
+                        <option value="5+ Years Luxury / Performance">5+ Years Performance Experience</option>
+                        <option value="2-5 Years Driving Experience">2-5 Years Driving Experience</option>
+                        <option value="Track Certified / Porsche Club Member">Track Certified / Porsche Club Member</option>
+                        <option value="First-Time Sports Car Enthusiast">First-Time Sports Car Enthusiast</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group-porsche">
+                      <label class="form-label-porsche">Test Route Preference</label>
+                      <select class="form-control-porsche" id="tdRoute">
+                        <option value="Expressway High-Speed Corridor">Expressway High-Speed Corridor</option>
+                        <option value="Urban Luxury & Comfort Assessment">Urban Luxury & Comfort Assessment</option>
+                        <option value="Technical Twisting Route / Curves">Technical Twisting Route / Curves</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group-porsche">
+                  <label class="form-label-porsche">Additional Notes / Special Requirements</label>
+                  <textarea class="form-control-porsche" id="tdMessage" rows="2" placeholder="e.g. Interested in Paint to Sample, Weissach package, or trade-in valuation..."></textarea>
+                </div>
+              </div>
+
+              <!-- Terms & Consent -->
+              <div class="form-check mb-4">
+                <input class="form-check-input" type="checkbox" id="tdConsent" checked required>
+                <label class="form-check-label text-muted small" for="tdConsent">
+                  I hold a valid Indian driving license and agree to adhere to Porsche India test drive regulations.
+                </label>
+              </div>
+
+              <button type="submit" class="btn-porsche btn-porsche-primary w-100 py-3">
+                <i data-lucide="calendar-check" class="w-4 h-4"></i> Confirm Demonstration Reservation
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right: Real-Time Dynamic Booking Summary Card & Visuals -->
+        <div class="col-lg-5" data-aos="fade-left">
+          <div class="porsche-card p-4 sticky-top" style="top: 100px;">
+            <div class="section-label mb-2">LIVE SUMMARY</div>
+            <h4 class="font-display text-white mb-3">RESERVATION OVERVIEW</h4>
+
+            <div class="card-media-box rounded mb-3" style="height: 220px;">
+              <img id="summaryCarImage" src="" alt="Selected Vehicle Preview">
+              <span class="card-floating-badge" id="summaryCarCategory">Category</span>
+            </div>
+
+            <h5 class="font-display text-white mb-1" id="summaryCarName">Model Name</h5>
+            <div class="card-price-demo mb-3" id="summaryCarPrice">Starting Price*</div>
+
+            <div class="p-3 bg-surface border border-light rounded mb-3">
+              <div class="d-flex justify-content-between font-mono small mb-2 border-bottom border-light pb-2">
+                <span class="text-muted">Selected Atelier:</span>
+                <strong class="text-white text-end" id="summaryShowroom">Mumbai BKC</strong>
+              </div>
+              <div class="d-flex justify-content-between font-mono small mb-2 border-bottom border-light pb-2">
+                <span class="text-muted">Demonstration Date:</span>
+                <strong class="text-white text-end" id="summaryDate">Not Selected</strong>
+              </div>
+              <div class="d-flex justify-content-between font-mono small">
+                <span class="text-muted">Time Slot:</span>
+                <strong class="text-red text-end" id="summaryTime">10:00 AM</strong>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-3 p-3 bg-secondary rounded border border-light">
+              <img src="https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=200&q=80" alt="Consultant Preview" class="rounded-circle" style="width: 48px; height: 48px; object-fit: cover; border: 2px solid var(--porsche-red);">
+              <div>
+                <strong class="text-white font-display small d-block">Accompanied by Master Driver</strong>
+                <span class="text-muted small">Personal 1-on-1 vehicle briefing & telemetry overview</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONFIRMATION MODAL -->
+  <div class="modal fade" id="bookingSuccessModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-surface border border-secondary text-white text-center p-4">
+        <div class="mx-auto mb-3" style="width: 64px; height: 64px; border-radius: 50%; background: rgba(214, 40, 53, 0.15); display: flex; align-items: center; justify-content: center; border: 2px solid var(--porsche-red);">
+          <i data-lucide="check" class="w-8 h-8 text-red"></i>
+        </div>
+        <h4 class="font-display text-white mb-2">Demonstration Reserved</h4>
+        <p class="text-secondary small mb-4">
+          Your test drive slot has been recorded and synced to your <strong>Customer Dashboard</strong>. A digital pass has been issued.
+        </p>
+
+        <div class="p-3 bg-secondary border border-light rounded text-start font-mono small mb-4">
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">Reference No:</span>
+            <strong class="text-red" id="modalRefNo">TD-2026-XXXX</strong>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">Model:</span>
+            <strong class="text-white" id="modalModel">Model</strong>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">Atelier:</span>
+            <strong class="text-white" id="modalShowroom">Atelier</strong>
+          </div>
+          <div class="d-flex justify-content-between">
+            <span class="text-muted">Date & Time:</span>
+            <strong class="text-white" id="modalDateTime">Date & Time</strong>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2">
+          <a href="dashboard.html" class="btn-porsche btn-porsche-primary w-50">View in Dashboard</a>
+          <button type="button" class="btn-porsche btn-porsche-outline w-50" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Footer Mount -->
+  <div class="footer-mount"></div>
+
+  <!-- CDNs: Bootstrap 5 JS, AOS JS, Lucide Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Porsche Logic -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const vehicleSelect = document.getElementById("tdVehicleSelect");
+      const showroomSelect = document.getElementById("tdShowroomSelect");
+      const dateInput = document.getElementById("tdDateInput");
+      const timeContainer = document.getElementById("timeslotContainer");
+      const timeInput = document.getElementById("selectedTimeSlot");
+
+      const summaryImg = document.getElementById("summaryCarImage");
+      const summaryCategory = document.getElementById("summaryCarCategory");
+      const summaryName = document.getElementById("summaryCarName");
+      const summaryPrice = document.getElementById("summaryCarPrice");
+      const summaryShowroom = document.getElementById("summaryShowroom");
+      const summaryDate = document.getElementById("summaryDate");
+      const summaryTime = document.getElementById("summaryTime");
+
+      // Set min date to tomorrow
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      dateInput.min = tomorrow.toISOString().split("T")[0];
+      dateInput.value = tomorrow.toISOString().split("T")[0];
+
+      // Pre-fill user data if logged in
+      const currentUser = PorscheState.getUser();
+      if (currentUser) {
+        document.getElementById("tdName").value = currentUser.name || "";
+        document.getElementById("tdEmail").value = currentUser.email || "";
+        document.getElementById("tdPhone").value = currentUser.phone || "";
+      }
+
+      // Populate Vehicle Dropdown
+      const urlParams = new URLSearchParams(window.location.search);
+      const preselectedVehicle = urlParams.get("vehicle");
+
+      vehicleSelect.innerHTML = PORSCHE_DATA.vehicles.map(v => `
+        <option value="${v.id}" ${v.id === preselectedVehicle ? "selected" : ""}>
+          ${v.name} (${v.category} – Starting ${v.priceDemo})
+        </option>
+      `).join("");
+
+      function updateSummary() {
+        const vId = vehicleSelect.value;
+        const v = PORSCHE_DATA.vehicles.find(item => item.id === vId) || PORSCHE_DATA.vehicles[0];
+
+        summaryImg.src = v.heroImage;
+        summaryCategory.textContent = v.category;
+        summaryName.textContent = v.name;
+        summaryPrice.textContent = `${v.priceDemo}*`;
+        summaryShowroom.textContent = showroomSelect.value.split("(")[0].replace("Porsche Centre ", "");
+        summaryDate.textContent = dateInput.value || "Select Date";
+        summaryTime.textContent = timeInput.value;
+      }
+
+      vehicleSelect.addEventListener("change", updateSummary);
+      showroomSelect.addEventListener("change", updateSummary);
+      dateInput.addEventListener("change", updateSummary);
+
+      // Timeslot click
+      timeContainer.querySelectorAll(".timeslot-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          timeContainer.querySelectorAll(".timeslot-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          timeInput.value = btn.dataset.slot;
+          // Handle Click on Visual Fleet Selector
+      document.querySelectorAll(".fleet-pick-card").forEach(card => {
+        card.addEventListener("click", () => {
+          document.querySelectorAll(".fleet-pick-card").forEach(c => c.classList.remove("active"));
+          card.classList.add("active");
+          vehicleSelect.value = card.dataset.id;
+          updateSummary();
+        });
+      });
+
+      updateSummary();
+        });
+      });
+
+      // Handle Click on Visual Fleet Selector
+      document.querySelectorAll(".fleet-pick-card").forEach(card => {
+        card.addEventListener("click", () => {
+          document.querySelectorAll(".fleet-pick-card").forEach(c => c.classList.remove("active"));
+          card.classList.add("active");
+          vehicleSelect.value = card.dataset.id;
+          updateSummary();
+        });
+      });
+
+      updateSummary();
+
+      // Form Submit
+      const form = document.getElementById("testDriveForm");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const v = PORSCHE_DATA.vehicles.find(item => item.id === vehicleSelect.value);
+        const refNo = `TD-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+
+        const booking = {
+          id: refNo,
+          vehicleId: v.id,
+          vehicleName: v.name,
+          showroom: showroomSelect.value,
+          date: dateInput.value,
+          time: timeInput.value,
+          status: "Confirmed",
+          customerName: document.getElementById("tdName").value,
+          customerEmail: document.getElementById("tdEmail").value,
+          customerPhone: document.getElementById("tdPhone").value,
+          experience: document.getElementById("tdExperience").value,
+          route: document.getElementById("tdRoute").value,
+          notes: document.getElementById("tdMessage").value,
+          createdAt: new Date().toISOString()
+        };
+
+        // Save to localStorage
+        PorscheState.addBooking(booking);
+
+        // Populate Confirmation Modal
+        document.getElementById("modalRefNo").textContent = booking.id;
+        document.getElementById("modalModel").textContent = booking.vehicleName;
+        document.getElementById("modalShowroom").textContent = booking.showroom;
+        document.getElementById("modalDateTime").textContent = `${booking.date} at ${booking.time}`;
+
+        const successModal = new bootstrap.Modal(document.getElementById("bookingSuccessModal"));
+        successModal.show();
+      });
+
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
