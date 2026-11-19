@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initThemeAndDirControls();
   initGlobalFavourites();
   initComparisonSystem();
+  initBackToTop();
   initAOSAndIcons();
   highlightActiveNav();
 });
@@ -192,10 +193,21 @@ function initHeaderAndFooter() {
                 Driven Beyond Expectations. Experience the pinnacle of automotive engineering, bespoke craftsmanship, and sustainable performance across India's premier ateliers.
               </p>
               <div class="d-flex align-items-center gap-3 mt-4">
-                <a href="https://instagram.com" target="_blank" class="nav-icon-btn" aria-label="Instagram"><i data-lucide="instagram" class="w-4 h-4"></i></a>
-                <a href="https://youtube.com" target="_blank" class="nav-icon-btn" aria-label="YouTube"><i data-lucide="youtube" class="w-4 h-4"></i></a>
-                <a href="https://linkedin.com" target="_blank" class="nav-icon-btn" aria-label="LinkedIn"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
-                <a href="https://x.com" target="_blank" class="nav-icon-btn" aria-label="X / Twitter"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+                <a href="https://instagram.com" target="_blank" class="footer-social-btn" aria-label="Instagram" title="Follow on Instagram">
+                  <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+                <a href="https://youtube.com" target="_blank" class="footer-social-btn" aria-label="YouTube" title="Watch on YouTube">
+                  <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </a>
+                <a href="https://linkedin.com" target="_blank" class="footer-social-btn" aria-label="LinkedIn" title="Connect on LinkedIn">
+                  <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
+                <a href="https://x.com" target="_blank" class="footer-social-btn" aria-label="X / Twitter" title="Follow on X (Twitter)">
+                  <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <a href="https://wa.me/919820091100" target="_blank" class="footer-social-btn" aria-label="WhatsApp" title="Chat on WhatsApp Concierge">
+                  <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.085-1.927-.45-1.579-.654-2.583-2.28-2.662-2.385-.078-.105-.637-.847-.637-1.616 0-.769.403-1.147.546-1.304.144-.157.313-.196.417-.196.104 0 .208.001.3.006.096.005.226-.037.353.27.13.313.444 1.082.483 1.161.039.078.065.17.013.274-.052.104-.078.17-.156.261-.078.092-.164.205-.235.275-.078.078-.16.162-.069.319.092.156.408.673.875 1.09.601.537 1.109.704 1.266.782.157.078.248.069.34-.035.092-.104.391-.456.495-.613.104-.157.208-.131.349-.078.141.052.898.423 1.052.5.154.078.257.117.295.183.039.065.039.378-.105.783zM12 2C6.486 2 2 6.486 2 12c0 1.846.502 3.578 1.378 5.073L2 22l5.068-1.332C8.508 21.488 10.201 22 12 22c5.514 0 10-4.486 10-10S17.514 2 12 2zm0 18.5c-1.605 0-3.113-.487-4.372-1.321l-.313-.209-3.238.851.865-3.16-.228-.337C3.824 14.996 3.5 13.528 3.5 12c0-4.687 3.813-8.5 8.5-8.5s8.5 3.813 8.5 8.5-3.813 8.5-8.5 8.5z"/></svg>
+                </a>
               </div>
             </div>
 
@@ -380,24 +392,29 @@ function initComparisonSystem() {
       document.body.appendChild(bar);
     }
 
-    if (compareList.length > 0) {
+    const isDismissed = sessionStorage.getItem("porsche_compare_dismissed") === "true";
+
+    if (compareList.length > 0 && !isDismissed) {
       const itemsHtml = compareList.map(id => {
         const v = PORSCHE_DATA.vehicles.find(item => item.id === id);
         if (!v) return "";
         return `
-          <div class="d-flex align-items-center gap-2 bg-secondary px-3 py-1 rounded">
-            <span class="small font-mono fw-bold">${v.name}</span>
-            <button class="btn btn-sm text-muted p-0 remove-compare-btn" data-id="${v.id}">&times;</button>
+          <div class="compare-chip">
+            <span class="compare-chip-text" title="${v.name}">${v.name}</span>
+            <button class="btn btn-sm text-muted p-0 remove-compare-btn" data-id="${v.id}" title="Remove">&times;</button>
           </div>
         `;
       }).join("");
 
       bar.innerHTML = `
-        <div class="d-flex align-items-center gap-3">
-          <span class="font-mono text-uppercase small text-red fw-bold">Compare (${compareList.length}/3):</span>
-          <div class="d-flex gap-2 flex-wrap">${itemsHtml}</div>
+        <div class="compare-info-col">
+          <div class="d-flex align-items-center gap-2">
+            <span class="font-mono text-uppercase small text-red fw-bold text-nowrap">Compare (${compareList.length}/3):</span>
+            <div class="compare-items-row">${itemsHtml}</div>
+          </div>
+          <button class="compare-dismiss-btn" id="dismissCompareBarBtn" title="Dismiss Comparison Bar" aria-label="Dismiss">&times;</button>
         </div>
-        <div class="d-flex gap-2">
+        <div class="compare-actions-col">
           <button class="btn-porsche btn-porsche-primary btn-sm-porsche" id="launchCompareModalBtn">
             <i data-lucide="sliders-horizontal" class="w-4 h-4"></i> Compare Now
           </button>
@@ -405,16 +422,25 @@ function initComparisonSystem() {
         </div>
       `;
       bar.classList.add("active");
-      lucide.createIcons();
+      if (typeof lucide !== "undefined") lucide.createIcons();
 
       // Launch modal listener
       const launchBtn = document.getElementById("launchCompareModalBtn");
       if (launchBtn) launchBtn.addEventListener("click", showComparisonModal);
 
+      // Dismiss bar listener
+      const dismissBtn = document.getElementById("dismissCompareBarBtn");
+      if (dismissBtn) dismissBtn.addEventListener("click", () => {
+        bar.classList.remove("active");
+        sessionStorage.setItem("porsche_compare_dismissed", "true");
+        showToast("Comparison bar dismissed. Click Compare icon in header to view.", "info");
+      });
+
       // Clear compare listener
       const clearBtn = document.getElementById("clearCompareBtn");
       if (clearBtn) clearBtn.addEventListener("click", () => {
         localStorage.removeItem("porsche_comparison");
+        sessionStorage.removeItem("porsche_compare_dismissed");
         window.dispatchEvent(new CustomEvent("porsche:comparison-updated", { detail: [] }));
         bar.classList.remove("active");
         showToast("Comparison cleared", "info");
@@ -424,6 +450,7 @@ function initComparisonSystem() {
       bar.querySelectorAll(".remove-compare-btn").forEach(btn => {
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
+          sessionStorage.removeItem("porsche_compare_dismissed");
           PorscheState.toggleComparison(btn.dataset.id);
         });
       });
@@ -433,7 +460,10 @@ function initComparisonSystem() {
   };
 
   updateCompareUI();
-  window.addEventListener("porsche:comparison-updated", updateCompareUI);
+  window.addEventListener("porsche:comparison-updated", () => {
+    sessionStorage.removeItem("porsche_compare_dismissed");
+    updateCompareUI();
+  });
 
   const openBtn = document.getElementById("openCompareBtn");
   if (openBtn) {
@@ -442,10 +472,40 @@ function initComparisonSystem() {
       if (list.length === 0) {
         showToast("Add vehicles to compare by clicking Compare on model cards", "info");
       } else {
+        sessionStorage.removeItem("porsche_compare_dismissed");
         showComparisonModal();
       }
     });
   }
+}
+
+// ==========================================
+// BACK TO TOP BUTTON
+// ==========================================
+function initBackToTop() {
+  let btn = document.getElementById("backToTopBtn");
+  if (!btn) {
+    btn = document.createElement("button");
+    btn.id = "backToTopBtn";
+    btn.className = "back-to-top-btn";
+    btn.setAttribute("aria-label", "Back to top");
+    btn.setAttribute("title", "Back to top");
+    btn.innerHTML = '<i data-lucide="arrow-up" class="w-5 h-5"></i>';
+    document.body.appendChild(btn);
+    if (typeof lucide !== "undefined") lucide.createIcons();
+  }
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 350) {
+      btn.classList.add("visible");
+    } else {
+      btn.classList.remove("visible");
+    }
+  });
+
+  btn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
 }
 
 function showComparisonModal() {

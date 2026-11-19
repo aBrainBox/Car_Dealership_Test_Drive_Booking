@@ -748,7 +748,7 @@ const PorscheState = {
   // Comparison drawer (max 3 models)
   getComparison: () => {
     const raw = localStorage.getItem("porsche_comparison");
-    return raw ? JSON.parse(raw) : ["911-gt3-rs", "taycan-turbo-s"];
+    return raw ? JSON.parse(raw) : [];
   },
   toggleComparison: (id) => {
     let list = PorscheState.getComparison();
